@@ -18,7 +18,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '01',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Santal 33',
+    inspiredBy: 'Le Labo Santal 33',
     description:
       "Un bois de santal crémeux sublimé par des cuirs doux et des notes de cardamome fumée. Une signature olfactive universelle qui s'adapte à chaque peau pour créer quelque chose d'unique.",
     price: 50,
@@ -46,7 +46,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '02',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Oud Satin Mood',
+    inspiredBy: 'Maison Francis Kurkdjian Oud Satin Mood',
     description:
       "La rencontre magistrale entre la rose de Damas et l'oud précieux. Un parfum d'une richesse infinie qui enveloppe d'une aura mystérieuse et envoûtante, sans distinction de genre.",
     price: 50,
@@ -73,7 +73,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '03',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Neroli Portofino',
+    inspiredBy: 'Tom Ford Neroli Portofino',
     description:
       "La fraîcheur méditerranéenne dans sa forme la plus pure. Néroli lumineux, petit grain et musc blanc créent une aura de propreté luxueuse. Un souffle d'air pur sur la Côte d'Azur.",
     price: 50,
@@ -101,7 +101,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '04',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Tobacco Vanille',
+    inspiredBy: 'Tom Ford Tobacco Vanille',
     description:
       "L'opulence à l'état pur. Feuilles de tabac riches, vanille crémeuse et fèves de cacao se mêlent dans un accord gourmand et enivrant. Un classique intemporel qui défie les conventions.",
     price: 50,
@@ -129,7 +129,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '05',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Ambre Nuit',
+    inspiredBy: 'Dior Ambre Nuit',
     description:
       "La nuit a son propre parfum. Ambre précieux et rose bulgare se rencontrent dans un tête-à-tête sensuel, tandis que le bois de gaïac apporte une profondeur hypnotique. L'élégance nocturne incarnée.",
     price: 50,
@@ -156,7 +156,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '06',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: "Terre d'Hermès",
+    inspiredBy: "Hermès Terre d'Hermès",
     description:
       "La terre et le ciel réunis. Vétiver haïtien, pamplemousse pétillant et poivre de Sichuan composent un accord minéral et boisé d'une pureté absolue. Pour ceux qui cherchent l'essentiel.",
     price: 50,
@@ -183,7 +183,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '07',
     collection: 'unisexe',
     gender: 'unisexe',
-    inspiredBy: 'Not A Perfume',
+    inspiredBy: 'Juliette Has A Gun Not A Perfume',
     description:
       "Le minimalisme olfactif porté à son apogée. Un musc blanc d'une pureté cristalline, rehaussé de notes boisées ambrées. Une seconde peau qui s'adapte et évolue avec vous.",
     price: 50,
