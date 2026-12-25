@@ -18,6 +18,8 @@ export function productImagePath(name: string): string {
   const slug = slugifyProductName(name);
   // Image corrigée (Le Male Elixir) : nom versionné anti-cache.
   if (slug === 'elixir-lavande') return '/images/products/elixir-lavande-v5.webp';
+  // Image corrigée (vraie bouteille Kayali Yum Boujee Marshmallow) : nom versionné anti-cache.
+  if (slug === 'marshmallow-velours') return '/images/products/marshmallow-velours-v2.webp';
   return `/images/products/${slug}.webp`;
 }
 

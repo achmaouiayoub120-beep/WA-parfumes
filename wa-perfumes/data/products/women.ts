@@ -219,7 +219,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/products/marshmallow-velours.webp',
+    image: '/images/products/marshmallow-velours-v2.webp',
     topNotes: ['strawberry', 'nectarine', 'lemon'],
     heartNotes: ['marshmallow', 'vanilla', 'rose'],
     baseNotes: ['vanilla', 'sandalwood', 'musk'],
