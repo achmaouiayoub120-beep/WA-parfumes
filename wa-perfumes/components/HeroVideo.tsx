@@ -77,7 +77,7 @@ export default function HeroVideo() {
             WA PERFUMES
             <span aria-hidden="true" className="h-px w-14 bg-[var(--wa-gold)]" />
           </p>
-          <h1 className="wa-serif mt-4 text-[2.7rem] font-medium leading-[1.02] text-[var(--wa-ink)] sm:mt-5 sm:text-[clamp(2.9rem,8.5vw,5.6rem)]">
+          <h1 className="wa-serif mt-4 text-[2.35rem] font-medium leading-[1.02] text-[var(--wa-ink)] sm:mt-5 sm:text-[clamp(2.9rem,8.5vw,5.6rem)]">
             Le parfum
             <br />
             devient une
@@ -96,7 +96,7 @@ export default function HeroVideo() {
               Trouver mon parfum
             </Link>
           </div>
-          <p className="wa-hero-trust mt-5 text-sm font-medium text-[#453729] [text-shadow:0_1px_12px_rgba(246,236,220,0.9)] sm:mt-7 sm:text-[#57493a] sm:[text-shadow:none]">
+          <p className="wa-hero-trust mt-4 w-fit rounded-full bg-[rgba(249,240,223,0.88)] px-3.5 py-2 text-[0.82rem] font-semibold leading-snug text-[#332619] shadow-[0_10px_30px_-14px_rgba(84,58,26,0.55)] backdrop-blur sm:mt-7 sm:bg-transparent sm:px-0 sm:py-0 sm:text-sm sm:font-medium sm:text-[#57493a] sm:shadow-none sm:backdrop-blur-none">
             Parfums inspirés dès <strong className="text-[var(--wa-ink)]">50 DH</strong> · Paiement à la livraison ·
             Livraison partout au Maroc
           </p>

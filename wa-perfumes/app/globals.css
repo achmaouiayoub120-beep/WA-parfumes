@@ -802,8 +802,8 @@ body {
      object-position 72 % centre le flacon (à ~68 % dans la vidéo). */
   .wa-hero-media {
     /* !important : le poster next/image fill pose height/inset en style inline */
-    top: auto !important; bottom: 0; height: 66% !important;
-    object-position: 82% center;
+    top: auto !important; bottom: 19% !important; height: 47% !important;
+    object-position: 50% center;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 14%);
     mask-image: linear-gradient(to bottom, transparent 0, black 14%);
   }
@@ -811,7 +811,7 @@ body {
   .wa-hero-copy { min-height: calc(100svh - 8.5rem); }
   .wa-hero-copy h1 { margin-top: 1rem; }
   .wa-hero-sub { margin-top: 1rem; }
-  .wa-hero-cta { margin-top: auto; padding-top: 2.5rem; }
+  .wa-hero-cta { margin-top: auto; padding-top: 1.25rem; }
   .wa-hero-trust { margin-top: 1.25rem; }
 }
 

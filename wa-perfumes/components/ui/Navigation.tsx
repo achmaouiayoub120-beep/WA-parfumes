@@ -11,6 +11,7 @@ import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useUIStore } from '@/store/useUIStore';
 import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 import Logo from '@/components/ui/Logo';
+import { useMounted } from '@/hooks/useMounted';
 
 const LINKS = [
   { label: 'Notre Maison', href: '/#notre-maison' },
@@ -33,9 +34,12 @@ export default function Navigation() {
   const [favoritesOpen, setFavoritesOpen] = useState(false);
   const [query, setQuery] = useState('');
 
-  const cartCount = useCartStore((s) => s.getCartCount());
+  const mounted = useMounted();
+  const rawCartCount = useCartStore((s) => s.getCartCount());
+  const cartCount = mounted ? rawCartCount : 0;
   const openCart = useUIStore((s) => s.openCart);
-  const favoriteSlugs = useFavoritesStore((s) => s.slugs);
+  const rawFavoriteSlugs = useFavoritesStore((s) => s.slugs);
+  const favoriteSlugs = useMemo(() => (mounted ? rawFavoriteSlugs : []), [mounted, rawFavoriteSlugs]);
 
   const searchRef = useAccessibleDialog<HTMLDivElement>(searchOpen, () => setSearchOpen(false));
   const favoritesRef = useAccessibleDialog<HTMLDivElement>(favoritesOpen, () => setFavoritesOpen(false));
@@ -68,7 +72,7 @@ export default function Navigation() {
   const badge =
     'absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--wa-ink)] px-1 text-[10px] font-bold text-[#fbf4e7]';
   const navLink = (active: boolean) =>
-    `flex min-h-[44px] items-center text-[0.86rem] font-medium text-[var(--wa-ink)] underline-offset-8 hover:underline ${
+    `flex min-h-[44px] min-w-[44px] items-center justify-center text-[0.86rem] font-medium text-[var(--wa-ink)] underline-offset-8 hover:underline ${
       active ? 'underline decoration-[var(--wa-gold)] decoration-2' : ''
     }`;
 

@@ -41,7 +41,7 @@ export default function CollectionShowcase() {
           </div>
           <Link
             href="/#collections"
-            className="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--wa-ink)] underline-offset-4 hover:underline"
+            className="flex min-h-[48px] items-center gap-2 text-sm font-semibold text-[var(--wa-ink)] underline-offset-4 hover:underline"
           >
             Voir toutes les collections <ArrowRight size={16} aria-hidden="true" />
           </Link>

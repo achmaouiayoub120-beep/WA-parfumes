@@ -8,6 +8,7 @@ import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useUIStore } from '@/store/useUIStore';
 import type { Product as CatalogProduct } from '@/data/products/men';
 import { getCardNotes } from '@/lib/olfactory';
+import { useMounted } from '@/hooks/useMounted';
 
 export type Product = CatalogProduct;
 
@@ -22,7 +23,9 @@ export default function ProductCard({ product }: { product: Product }) {
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useUIStore((s) => s.openCart);
   const toggleFavorite = useFavoritesStore((s) => s.toggle);
-  const isFavorite = useFavoritesStore((s) => s.slugs.includes(product.slug));
+  const mounted = useMounted();
+  const rawIsFavorite = useFavoritesStore((s) => s.slugs.includes(product.slug));
+  const isFavorite = mounted && rawIsFavorite;
 
   const firstVolume = product.volumes[0];
   const notes = getCardNotes(product, 3);
@@ -64,14 +67,14 @@ export default function ProductCard({ product }: { product: Product }) {
 
       <div className="wa-card-body flex flex-1 items-end justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="wa-serif truncate text-[1.22rem] font-semibold leading-tight text-[var(--wa-ink)]">
-            <Link href={`/product/${product.slug}`} className="hover:underline hover:underline-offset-4">
+          <h3 className="wa-serif text-[1.22rem] font-semibold leading-tight text-[var(--wa-ink)]">
+            <Link href={`/product/${product.slug}`} className="flex min-h-[45px] items-center hover:underline hover:underline-offset-4">
               {product.name}
             </Link>
           </h3>
           <p className="mt-0.5 text-[0.78rem] text-[var(--color-text-muted)]">{COLLECTION_LABEL[product.collection]}</p>
           {product.inspiredBy && (
-            <p className="mt-0.5 truncate text-[0.74rem] italic text-[#8a6d3b]">Inspiré de {product.inspiredBy}</p>
+            <p className="mt-0.5 line-clamp-2 text-[0.74rem] italic leading-snug text-[#8a6d3b]">Inspiré de {product.inspiredBy}</p>
           )}
           <p className="mt-1.5 text-[0.95rem] font-bold text-[var(--wa-ink)]">
             dès {firstVolume.price} DH · {firstVolume.size}

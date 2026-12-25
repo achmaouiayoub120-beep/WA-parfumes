@@ -40,7 +40,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [70, 75, 80, 85, 90, 100],
+    qualities: [60, 70, 75, 80, 85, 90, 100],
   },
   async redirects() {
     // Stronger With You Intensely retiré du catalogue : remplacé par Absolutely.

@@ -86,23 +86,24 @@ const ProductCard = memo(({
         </div>
       )}
       
-      <div className={`relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-bg-elevated)] ${large ? 'md:aspect-square' : ''}`}>
+      <div className={`relative aspect-[4/3.6] w-full sm:aspect-[4/5] overflow-hidden bg-[var(--color-bg-elevated)] ${large ? 'md:aspect-square' : ''}`}>
         <Image
           src={product.image}
           alt={product.imageAlt || `Flacon ${product.name}, parfum WA PERFUMES`}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 33vw, (max-width: 1024px) 33vw, 25vw"
+          quality={60}
         />
         
         {/* Subtle dark gradient overlay at top and bottom */}
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-card)] via-transparent to-transparent opacity-60" />
       </div>
       
-      <div className={`p-3 sm:p-4 text-center ${large ? 'md:p-6' : ''}`}>
-        <p className="text-[var(--color-text-subtle)] text-[0.72rem] uppercase tracking-widest mb-1">{product.collection}</p>
+      <div className={`p-2.5 text-center sm:p-4 ${large ? 'md:p-6' : ''}`}>
+        <p className="mb-1 hidden text-[0.72rem] uppercase tracking-widest text-[var(--color-text-subtle)] sm:block">{product.collection}</p>
         <h3 className={`font-[family-name:var(--font-cormorant)] text-[var(--color-text)] ${large ? 'text-xl' : 'text-base sm:text-lg'} font-light leading-snug line-clamp-2 min-h-[2.6em] sm:min-h-0 sm:line-clamp-1`}>{product.name}</h3>
-        <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-snug line-clamp-2 max-w-full px-1">{getCardNotes(product, 2).join(', ')}</p>
+        <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-snug line-clamp-1 max-w-full px-1 sm:line-clamp-2">{getCardNotes(product, 2).join(', ')}</p>
         <p className="text-[var(--color-text-muted)] text-[0.72rem] mt-1">30 ml dans le coffret · dès {product.price} DH à l&apos;unité</p>
       </div>
     </motion.div>
@@ -181,7 +182,7 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
   const showPill = !isMobileMenuOpen && (selectedProducts.length > 0 || isSectionInView);
 
   return (
-    <section ref={sectionRef} className={`relative bg-[var(--color-bg)] ${variant === 'fullscreen' ? 'py-12 pb-32' : 'py-20'}`}>
+    <section ref={sectionRef} className={`relative bg-[var(--color-bg)] ${variant === 'fullscreen' ? 'py-6 pb-28 sm:py-12 sm:pb-32' : 'py-20'}`}>
       <div className={`container mx-auto px-4 ${variant === 'fullscreen' ? 'max-w-screen-2xl' : 'max-w-7xl'}`}>
         
         {variant === 'section' && (
@@ -215,12 +216,12 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
         )}
         
         {/* Tabs */}
-        <div className="flex justify-center gap-4 sm:gap-8 mb-10 animate-fade-up border-b border-[var(--color-border-subtle)] overflow-x-auto">
+        <div className="mb-6 flex justify-center gap-2 sm:mb-10 sm:gap-8 animate-fade-up border-b border-[var(--color-border-subtle)] overflow-x-auto">
           {['Tous', 'WA Signature', 'WA Élégance', 'WA Unisexe'].map(tab => (
             <button
               key={tab}
               onClick={() => setFilter(tab as 'Tous' | 'WA Signature' | 'WA Élégance' | 'WA Unisexe')}
-              className={`pb-3 text-xs sm:text-sm uppercase tracking-wider transition-colors relative whitespace-nowrap min-h-[44px] flex items-center justify-center
+              className={`pb-3 text-xs sm:text-sm uppercase tracking-wider transition-colors relative whitespace-nowrap min-h-[44px] min-w-[44px] px-2 flex items-center justify-center
                 ${filter === tab ? 'text-[var(--color-text)] font-medium' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}
             >
               {tab}
@@ -239,7 +240,7 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
           {/* Product Grid */}
           <motion.div 
             layout
-            className={`flex-1 grid gap-4 sm:gap-6
+            className={`flex-1 grid gap-3 sm:gap-6
             ${variant === 'fullscreen' ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4' : 'grid-cols-2 md:grid-cols-2 lg:grid-cols-3'}
           `}>
             <AnimatePresence>
