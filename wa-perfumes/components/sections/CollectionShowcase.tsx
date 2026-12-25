@@ -15,7 +15,7 @@ const COLLECTIONS = [
   {
     name: 'Élégance',
     tagline: 'Douceur & Raffinement',
-    detail: '9 parfums pour femme · dès 50 DH',
+    detail: '8 parfums pour femme · dès 50 DH',
     image: '/images/collection-elegance-v4.jpg',
     imageAlt: 'Flacon WA Élégance entouré de fleurs roses',
     href: '/collections/femme',
@@ -23,7 +23,7 @@ const COLLECTIONS = [
   {
     name: 'Unisexe',
     tagline: 'Liberté & Équilibre',
-    detail: '7 parfums unisexes · dès 50 DH',
+    detail: '11 parfums unisexes · dès 50 DH',
     image: '/images/collection-unisexe-v4.jpg',
     imageAlt: 'Flacon WA Unisexe dans une lumière claire et dorée',
     href: '/collections/unisexe',

@@ -28,7 +28,7 @@ const normalize = (value: string) =>
 /**
  * Grille complète d'une collection avec filtres client :
  * recherche (nom / inspiration), famille olfactive, tri.
- * Pas de filtre prix : les 29 parfums partagent la même grille
+ * Pas de filtre prix : les 32 parfums partagent la même grille
  * 50 / 85 / 130 DH, un filtre prix serait factice.
  */
 export default function CollectionGrid({ products }: { products: Product[] }) {

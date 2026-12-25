@@ -1,7 +1,7 @@
 // ============================================================================
 // WA PERFUMES — Pyramides olfactives (français)
 // ============================================================================
-// Clé = id produit (data/products/*.ts). 22 produits sur 29 sont couverts.
+// Clé = id produit (data/products/*.ts). 25 produits sur 32 sont couverts.
 // NON COUVERTS (pas de données fournies, ne rien inventer) :
 //   wa-uni-02 Oud Satin Mood | wa-uni-03 Neroli Portofino | wa-uni-04 Tobacco Vanille
 //   wa-uni-05 Ambre Nuit | wa-uni-06 Terre d'Hermès | wa-uni-07 Not A Perfume
@@ -27,11 +27,6 @@ export interface Pyramid {
 
 export const PYRAMIDS: Record<string, Pyramid> = {
   // ───────────────────────── HOMME (WA Signature) ─────────────────────────
-  "wa-sig-01": {
-    top: ["Poivre rose", "Genévrier", "Violette"],
-    heart: ["Toffee (caramel)", "Cannelle", "Lavande", "Sauge"],
-    base: ["Vanille", "Fève tonka", "Ambre", "Suède"],
-  },
   "wa-sig-02": {
     top: ["Lavande", "Menthe"],
     heart: ["Vanille", "Benjoin"],
@@ -52,7 +47,7 @@ export const PYRAMIDS: Record<string, Pyramid> = {
     heart: ["Cuir", "Lavande", "Sauge sclarée"],
     base: ["Tonka", "Bois de santal", "Patchouli", "Vétiver"],
   },
-  "wa-sig-06": {
+  "wa-uni-08": {
     top: ["Jasmin grandiflorum d'Égypte", "Safran"],
     heart: ["Bois de cèdre", "Accord ambre gris (Ambroxan)"],
     base: ["Accord boisé résineux (sapin baumier)", "Note ambrée boisée"],
@@ -82,7 +77,7 @@ export const PYRAMIDS: Record<string, Pyramid> = {
     heart: ["Rose de Damas", "Osmanthus", "Bois de cèdre"],
     base: ["Absolu de vanille noire", "Fève tonka", "Patchouli"],
   },
-  "wa-sig-12": {
+  "wa-uni-09": {
     top: ["Cédrat de Calabre", "Bergamote de Calabre", "Orange de Sicile"],
     heart: ["Gingembre du Nigeria", "Néroli de Tunisie", "Cannelle de Ceylan"],
     base: ["Ambroxan", "Thé noir de Chine (Fujian)", "Bois de gaïac", "Encens"],
@@ -104,7 +99,7 @@ export const PYRAMIDS: Record<string, Pyramid> = {
     heart: ["Souci", "Jasmin"],
     base: ["Bois d'ambre", "Musc"],
   },
-  "wa-ele-03": {
+  "wa-uni-10": {
     family: "Gourmand boisé",
     style: "Chaleureux, envoûtant, riche et réconfortant",
     top: ["Orchidée de vanille", "Jasmin d'eau"],
@@ -137,7 +132,7 @@ export const PYRAMIDS: Record<string, Pyramid> = {
     heart: ["Lys blanc", "Prune", "Jasmin", "Muguet"],
     base: ["Vanille", "Ambre", "Musc", "Vétiver"],
   },
-  "wa-ele-08": {
+  "wa-uni-11": {
     top: ["Noix de coco", "Pêche blanche"],
     heart: ["Fleur de tiaré", "Ylang-ylang", "Jasmin d'Égypte"],
     base: ["Vanille de Madagascar", "Musc blanc", "Notes boisées"],
@@ -159,30 +154,6 @@ export const PYRAMIDS: Record<string, Pyramid> = {
   },
 };
 
-// Données fournies mais sans produit correspondant dans le catalogue actuel.
-// Non branchées : à utiliser seulement si ces produits sont créés.
-export const UNMAPPED_PYRAMIDS: Record<string, Pyramid> = {
-  "yum-boujee-marshmallow-81": {
-    style: "Gourmand, fruité, crémeux et sucré",
-    top: ["Fraise", "Nectarine", "Citron vert"],
-    heart: ["Guimauve", "Crème chantilly", "Vanille"],
-    base: ["Sucre rose", "Vanille de Madagascar", "Bois de santal"],
-  },
-  "bleu-parfum": {
-    family: "Boisé aromatique",
-    style: "Élégant, profond, intense et sophistiqué",
-    top: ["Zeste de citron", "Bergamote", "Menthe"],
-    heart: ["Lavande", "Géranium", "Notes vertes"],
-    base: [
-      "Bois de santal de Nouvelle-Calédonie",
-      "Cèdre",
-      "Bois d'ambre",
-      "Fève tonka",
-    ],
-    description:
-      "Une envolée d'agrumes frais qui s'adoucit pour révéler un cœur aromatique noble, sur un fond de bois de santal riche, crémeux et envoûtant.",
-  },
-};
 
 // Liste de notes sans niveaux (tête / cœur / fond), pour les parfums dont la
 // marque ne publie pas de pyramide officielle et dont les sources se contredisent.

@@ -100,7 +100,7 @@ export default function CinematicScroll() {
             <div className="wa-cine-ring" aria-hidden="true" />
             <div className="wa-cine-bottle">
               <Image
-                src="/images/products/ambre-intense.webp"
+                src="/images/products/ambre-royal.webp"
                 alt="Flacon WA PERFUMES en verre clair, logo doré imprimé sur le verre, ingrédients autour"
                 fill
                 sizes="(max-width: 640px) 62vw, 340px"
@@ -141,7 +141,7 @@ export default function CinematicScroll() {
               Trois collections, <em>une seule signature.</em>
             </h2>
             <p className="wa-cine-lead">
-              29 parfums inspirés en 30, 50 et 100 ml, dès 50 DH — paiement à
+              32 parfums inspirés en 30, 50 et 100 ml, dès 50 DH — paiement à
               la livraison partout au Maroc.
             </p>
             <Link href="/#collections" className="wa-btn-dark wa-cine-cta">

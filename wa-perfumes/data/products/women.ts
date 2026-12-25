@@ -1,7 +1,7 @@
 // ============================================================================
 // WA PERFUMES — Women's Collection (WA Élégance)
 // ============================================================================
-// 9 luxury fragrances inspired by iconic feminine scents.
+// 8 luxury fragrances inspired by iconic feminine scents.
 // IMPORTANT: WA PERFUMES sells fragrances INSPIRED BY these iconic scents.
 // These are NOT original branded products.
 // ============================================================================
@@ -65,34 +65,6 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     mood: 'fresh',
     tags: ['fresh', 'citrus', 'mediterranean', 'elegant'],
     inStock: true,
-  },
-  {
-    id: 'wa-ele-03',
-    slug: 'vanille-doree',
-    name: 'WA Vanille Dorée',
-    number: '03',
-    collection: 'femme',
-    gender: 'femme',
-    inspiredBy: 'Kayali Vanilla | 28 Eau de Parfum',
-    description:
-      "Un chef-d'œuvre gourmand et sophistiqué : l'alliance envoûtante de la vanille riche et du sucre brun fondu, sublimée par la chaleur du bois ambré et la douceur du musc.",
-    price: 50,
-    currency: 'DH',
-    volume: '30ml',
-    volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/products/vanille-doree.webp',
-    topNotes: ['vanilla', 'bergamot'],
-    heartNotes: ['tonka', 'honey', 'jasmine'],
-    baseNotes: ['musk', 'sandalwood', 'caramel'],
-    fragranceFamily: 'gourmand',
-    longevity: 'beast',
-    projection: 'strong',
-    seasons: ['autumn', 'winter'],
-    occasions: ['evening', 'romantic', 'special'],
-    mood: 'warm',
-    tags: ['vanilla', 'gourmand', 'sweet', 'addictive'],
-    inStock: true,
-    isBestseller: true,
   },
   {
     id: 'wa-ele-04',
@@ -206,33 +178,6 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     isBestseller: true,
   },
   {
-    id: 'wa-ele-08',
-    slug: 'vanille-santal',
-    name: 'WA Vanille Santal',
-    number: '08',
-    collection: 'femme',
-    gender: 'femme',
-    inspiredBy: 'Mancera Coco Vanille Eau de Parfum',
-    description:
-      "Une gourmandise tropicale. L'onctuosité de la noix de coco s'enroule autour d'une vanille riche et d'un bois de santal chaleureux, créant un sillage à la fois exotique et réconfortant. Une escapade luxueuse vers une île baignée de soleil.",
-    price: 50,
-    currency: 'DH',
-    volume: '30ml',
-    volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/products/vanille-santal.webp',
-    topNotes: ['coconut', 'bergamot', 'mandarin'],
-    heartNotes: ['vanilla', 'ylang-ylang', 'jasmine'],
-    baseNotes: ['sandalwood', 'musk', 'tonka'],
-    fragranceFamily: 'gourmand',
-    longevity: 'very-long',
-    projection: 'strong',
-    seasons: ['autumn', 'winter', 'spring'],
-    occasions: ['casual', 'evening', 'romantic'],
-    mood: 'warm',
-    tags: ['coconut', 'vanilla', 'tropical', 'cozy'],
-    inStock: true,
-  },
-  {
     id: 'wa-ele-09',
     slug: 'chypre-ambre',
     name: 'WA Chypre Ambré',
@@ -259,6 +204,34 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     tags: ['chic', 'parisian', 'sophisticated', 'iconic'],
     inStock: true,
     isBestseller: true,
+  },
+  {
+    id: 'wa-ele-10',
+    slug: 'marshmallow-velours',
+    name: 'WA Marshmallow Velours',
+    number: '10',
+    collection: 'femme',
+    gender: 'femme',
+    inspiredBy: 'Kayali Yum Boujee Marshmallow | 81',
+    description:
+      "Une gourmandise rose et crémeuse : la fraise pétillante et la nectarine fondent dans un cœur de guimauve et de crème chantilly, avant un fond de sucre rose, de vanille et de santal. Douce, joyeuse et irrésistiblement addictive.",
+    price: 50,
+    currency: 'DH',
+    volume: '30ml',
+    volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
+    image: '/images/products/marshmallow-velours.webp',
+    topNotes: ['strawberry', 'nectarine', 'lemon'],
+    heartNotes: ['marshmallow', 'vanilla', 'rose'],
+    baseNotes: ['vanilla', 'sandalwood', 'musk'],
+    fragranceFamily: 'gourmand',
+    longevity: 'very-long',
+    projection: 'strong',
+    seasons: ['autumn', 'winter', 'spring'],
+    occasions: ['daily', 'romantic', 'casual'],
+    mood: 'playful',
+    tags: ['marshmallow', 'gourmand', 'sweet', 'creamy'],
+    inStock: true,
+    isNew: true,
   },
 ];
 

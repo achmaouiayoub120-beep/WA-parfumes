@@ -51,7 +51,7 @@ export const COLLECTIONS: Collection[] = [
     accentColor: '#C97B84',
     accentColorLight: '#E8A5AE',
     productPrefix: 'WA Élégance',
-    productCount: 9,
+    productCount: 8,
   },
 ];
 

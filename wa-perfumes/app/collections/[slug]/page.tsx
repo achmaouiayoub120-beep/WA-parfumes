@@ -35,22 +35,22 @@ const COLLECTION_PAGES: CollectionPageData[] = [
   },
   {
     slug: 'femme',
-    eyebrow: 'Collection Femme · 9 parfums',
+    eyebrow: 'Collection Femme · 8 parfums',
     title: 'WA Élégance',
     tagline: 'Douceur & Raffinement',
     description:
-      'Neuf fragrances inspirées, florales, fruitées et gourmandes, en 30, 50 et 100 ml dès 50 DH.',
+      'Huit fragrances inspirées, florales, fruitées et gourmandes, en 30, 50 et 100 ml dès 50 DH.',
     image: '/images/collection-elegance-v4.jpg',
     imageAlt: 'Flacon WA PERFUMES Élégance entouré de fleurs roses',
     products: WOMEN_PRODUCTS,
   },
   {
     slug: 'unisexe',
-    eyebrow: 'Collection Unisexe · 7 parfums',
+    eyebrow: 'Collection Unisexe · 11 parfums',
     title: 'WA Unisexe',
     tagline: 'Liberté & Équilibre',
     description:
-      'Sept fragrances inspirées à porter librement, en 30, 50 et 100 ml dès 50 DH.',
+      'Onze fragrances inspirées à porter librement, en 30, 50 et 100 ml dès 50 DH.',
     image: '/images/collection-unisexe-v4.jpg',
     imageAlt: 'Flacon WA PERFUMES Unisexe dans une lumière claire et dorée',
     products: UNISEX_PRODUCTS,

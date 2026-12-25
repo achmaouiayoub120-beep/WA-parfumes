@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75, 80, 85, 90, 100],
   },
+  async redirects() {
+    // Stronger With You Intensely retiré du catalogue : remplacé par Absolutely.
+    return [
+      { source: "/product/ambre-intense", destination: "/product/ambre-royal", permanent: true },
+      { source: "/product/wa-sig-01", destination: "/product/ambre-royal", permanent: true },
+      { source: "/product/wa-signature-01", destination: "/product/ambre-royal", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

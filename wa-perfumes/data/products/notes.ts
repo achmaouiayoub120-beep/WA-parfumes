@@ -144,6 +144,15 @@ export const FRAGRANCE_NOTES: FragranceNote[] = [
   { id: 'dried-fruits',   name: 'Dried Fruits',    nameFr: 'Fruits Secs',       family: 'fruity',   description: 'Sweet, rich concentrated fruits', icon: '🍇' },
 
   // ── AROMATIC ──────────────────────────────────────────────────
+  { id: 'strawberry',     name: 'Strawberry',      nameFr: 'Fraise',            family: 'fruity',   description: 'Sweet, juicy red berry',          icon: '🍓' },
+  { id: 'nectarine',      name: 'Nectarine',       nameFr: 'Nectarine',         family: 'fruity',   description: 'Juicy, sunny stone fruit',        icon: '🍑' },
+  { id: 'marshmallow',    name: 'Marshmallow',     nameFr: 'Guimauve',          family: 'gourmand', description: 'Soft, sugary, pillowy sweetness', icon: '🍬' },
+  { id: 'green-notes',    name: 'Green Notes',     nameFr: 'Notes Vertes',      family: 'green',    description: 'Fresh, leafy, aromatic green',    icon: '🌿' },
+  { id: 'pineapple',      name: 'Pineapple',       nameFr: 'Ananas',            family: 'fruity',   description: 'Bright, juicy tropical fruit',    icon: '🍍' },
+  { id: 'birch',          name: 'Birch',           nameFr: 'Bouleau',           family: 'woody',    description: 'Smoky, leathery dry wood',        icon: '🪵' },
+  { id: 'oakmoss',        name: 'Oakmoss',         nameFr: 'Mousse de Chêne',   family: 'woody',    description: 'Earthy, mossy, deep green',       icon: '🌿' },
+  { id: 'rum',            name: 'Rum',             nameFr: 'Rhum',              family: 'gourmand', description: 'Warm, boozy, caramelized spirit', icon: '🥃' },
+  { id: 'chestnut',       name: 'Chestnut',        nameFr: 'Châtaigne',         family: 'gourmand', description: 'Roasted, nutty, warm sweetness',  icon: '🌰' },
   { id: 'rosemary',       name: 'Rosemary',        nameFr: 'Romarin',           family: 'aromatic', description: 'Fresh, herbaceous, pine-like',   icon: '🌿' },
 ];
 

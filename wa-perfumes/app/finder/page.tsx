@@ -349,7 +349,7 @@ export default function PerfumeFinder() {
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[0.98rem] leading-relaxed text-[#6b5d4f]">
             {done
-              ? 'Trois créations choisies selon vos réponses, parmi les 29 parfums du catalogue.'
+              ? 'Trois créations choisies selon vos réponses, parmi les 32 parfums du catalogue.'
               : 'Quatre questions, une minute — et nous choisissons dans le catalogue selon vos goûts.'}
           </p>
         </div>
