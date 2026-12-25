@@ -51,7 +51,14 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     siteName: SITE_NAME,
     url: SITE_URL,
-    images: [{ url: OG_IMAGE, alt: "WA PERFUMES — parfums inspirés dès 50 DH" }],
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "WA PERFUMES — More than a fragrance, a lifestyle",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",

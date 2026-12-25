@@ -9,13 +9,13 @@ export default function MaisonSection() {
     <div className="wa-container py-16 sm:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <RevealOnScroll>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
             <Image
-              src="/images/hero.jpg"
-              alt="Flacons WA PERFUMES sur pierre claire devant une arche dorée"
+              src="/images/maison-wa.jpg"
+              alt="WA PERFUMES — More than a fragrance, a lifestyle : flacon doré en lévitation devant une arche, soie champagne et fleurs blanches"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[70%_center]"
+              className="object-cover object-center"
             />
           </div>
         </RevealOnScroll>
@@ -26,6 +26,9 @@ export default function MaisonSection() {
             <br />
             <em className="italic text-[var(--wa-gold-deep)]">une expérience.</em>
           </h2>
+          <p className="mt-4 text-sm font-medium uppercase tracking-[0.28em] text-[var(--wa-gold-deep)]">
+            More than a fragrance, a lifestyle
+          </p>
           <p className="wa-lead mt-5 max-w-[520px]">
             WA PERFUMES compose des fragrances inspirées de profils olfactifs connus, pensées pour le
             quotidien au Maroc : trois collections — Signature, Élégance et Unisexe — en 30, 50 et 100 ml,
