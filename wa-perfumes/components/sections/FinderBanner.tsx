@@ -11,10 +11,21 @@ export default function FinderBanner() {
           <div className="grid md:grid-cols-2">
             <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10 lg:p-12">
               <p className="wa-eyebrow">Finder WA PERFUMES</p>
-              <h2 className="wa-h2 mt-3">Trouver votre parfum</h2>
+              <h2 className="wa-h2 mt-3">Votre parfum, en quatre questions</h2>
               <p className="wa-lead mt-3 max-w-[420px]">
-                Répondez à quelques questions et découvrez votre fragrance idéale.
+                Pour qui, quelle ambiance, quel moment, quel sillage — une minute,
+                et nous choisissons trois créations pour vous dans le catalogue.
               </p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-hidden="true">
+                {['Pour qui', 'Ambiance', 'Moment', 'Intensité'].map((label, i) => (
+                  <li
+                    key={label}
+                    className="rounded-full border border-[rgba(168,124,52,0.35)] bg-[rgba(255,253,248,0.6)] px-3 py-1.5 text-[0.78rem] font-semibold text-[#5c4a2e]"
+                  >
+                    {i + 1}. {label}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-7">
                 <Link href="/finder" className="wa-btn-dark">
                   Commencer le test <ArrowRight size={17} aria-hidden="true" />
