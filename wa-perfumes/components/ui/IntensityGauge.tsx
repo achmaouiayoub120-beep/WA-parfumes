@@ -43,7 +43,7 @@ export function IntensityGauge({
       </span>
       <div
         className="flex items-center gap-1.5"
-        aria-label={`${label}: ${clampedValue} of ${maxValue}`}
+        aria-label={`${label} : ${clampedValue} sur ${maxValue}`}
       >
         {Array.from({ length: maxValue }, (_, index) => {
           const isFilled = index < clampedValue;
@@ -83,12 +83,12 @@ export function ProductMetrics({
   return (
     <div className={className}>
       <IntensityGauge
-        label="Longevity"
+        label="Tenue"
         value={longevityValue}
         accentColor={accentColor}
       />
       <IntensityGauge
-        label="Projection"
+        label="Sillage"
         value={projectionValue}
         accentColor={accentColor}
       />

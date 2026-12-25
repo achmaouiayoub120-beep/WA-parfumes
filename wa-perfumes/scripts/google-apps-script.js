@@ -7,7 +7,7 @@ function doPost(e) {
     lock.waitLock(10000); 
 
     // 1. Ouvrir le tableur par ID exact (doit correspondre parfaitement à l'URL)
-    const spreadsheetId = "1uXfTlz-yXKUaNPHi2PWSLH4tRVFJRi_GYJvv1MDnIYU";
+    const spreadsheetId = "REMPLACER_PAR_ID_DU_SPREADSHEET"; // À renseigner dans Apps Script uniquement, jamais dans le repo.
     let spreadsheet;
     try {
       spreadsheet = SpreadsheetApp.openById(spreadsheetId);
@@ -67,16 +67,23 @@ function doPost(e) {
     const date = new Date();
     const formattedDate = Utilities.formatDate(date, Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm:ss");
 
+    // Anti-injection de formule : préfixer d'une apostrophe toute cellule
+    // texte commençant par =, +, - ou @.
+    const safe = (v) => {
+      const t = String(v == null ? "" : v).replace(/^\s+/, "");
+      return /^[=+\-@]/.test(t) ? "'" + t : String(v == null ? "" : v);
+    };
+
     // 6. Ajouter la ligne dans Google Sheets
     try {
       sheet.appendRow([
         formattedDate,                  // A: Date
         orderId,                        // B: Order ID
-        data.fullName || "",            // C: Nom
-        data.phone || "",               // D: Téléphone
-        data.city || "",                // E: Ville
-        data.address || "",             // F: Adresse
-        data.productName || "",         // G: Produit
+        safe(data.fullName),            // C: Nom
+        safe(data.phone),               // D: Téléphone
+        safe(data.city),                // E: Ville
+        safe(data.address),             // F: Adresse
+        safe(data.productName),         // G: Produit
         data.quantity || "",            // H: Quantité
         data.unitPrice || "",           // I: Prix Unitaire
         data.total || "",               // J: Prix Total

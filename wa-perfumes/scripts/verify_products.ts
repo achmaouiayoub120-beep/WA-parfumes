@@ -2,7 +2,7 @@ import { MEN_PRODUCTS } from '../data/products/men';
 import { WOMEN_PRODUCTS } from '../data/products/women';
 import { UNISEX_PRODUCTS } from '../data/products/unisex';
 import { FRAGRANCE_NOTES } from '../data/products/notes';
-import { getProductOlfactoryData, getCardNotes, translateNoteId, getNoteIcon } from '../lib/olfactory';
+import { getCardNotes, translateNoteId } from '../lib/olfactory';
 
 const allProducts = [...MEN_PRODUCTS, ...WOMEN_PRODUCTS, ...UNISEX_PRODUCTS];
 
@@ -82,7 +82,7 @@ for (const p of allProducts) {
     id: p.id,
     name: p.name,
     inspiredBy: p.inspiredBy,
-    category: p.category,
+    category: p.collection,
     dataType,
     topCount,
     heartCount,
@@ -129,7 +129,7 @@ for (const tc of testCases) {
   console.log(`\nScénario : ${tc.label}`);
   
   const scored = allProducts
-    .filter(p => tc.gender === 'all' || p.gender === tc.gender || p.category === tc.gender || tc.gender === 'unisexe')
+    .filter(p => tc.gender === 'all' || p.gender === tc.gender || p.collection === tc.gender || tc.gender === 'unisexe')
     .map(p => {
       let score = 0;
       const allProductNotes = [...(p.topNotes || []), ...(p.heartNotes || []), ...(p.baseNotes || [])];

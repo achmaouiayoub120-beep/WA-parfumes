@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 
 // Providers
@@ -9,13 +9,13 @@ import ThemeProvider from "@/providers/ThemeProvider";
 import Navigation from "@/components/ui/Navigation";
 import CartSlider from "@/components/ui/CartSlider";
 import WhatsAppDrawer from "@/components/ui/WhatsAppDrawer";
-import DraggableFab from "@/components/ui/DraggableFab";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import PageTransition from "@/components/animations/PageTransition";
+import { SITE_URL, SITE_NAME, OG_IMAGE, WHATSAPP_NUMBER } from "@/lib/constants";
 
-const cormorant = Cormorant_Garamond({
+const cormorant = Playfair_Display({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -29,31 +29,103 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "WA Perfumes | Parfums de Luxe Inspirés",
-    template: "%s | WA Perfumes",
+    default: "WA PERFUMES — Le parfum devient une signature",
+    template: "%s | WA PERFUMES",
   },
   description:
-    "Découvrez l'essence de l'excellence. WA Perfumes propose des parfums de luxe ultra-premium — WA Signature pour homme, WA Elegance pour femme. Laissez Votre Signature.",
+    "WA PERFUMES : parfums inspirés pour homme, femme et unisexe, dès 50 DH les 30 ml. Pack Découverte 5×30 ml à 199 DH, paiement à la livraison, livraison partout au Maroc.",
   keywords: [
-    "parfum de luxe",
-    "parfums premium",
-    "WA Perfumes",
-    "parfums inspirés",
-    "Maroc",
+    "parfum inspiré",
+    "parfum Maroc",
+    "WA PERFUMES",
+    "pack découverte parfum",
+    "paiement à la livraison",
   ],
-  metadataBase: new URL("https://waperfumes.ma"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "WA Perfumes | Laissez Votre Signature",
-    description: "Parfums de luxe ultra-premium inspirés par les fragrances les plus iconiques au monde.",
+    title: "WA PERFUMES — Le parfum devient une signature",
+    description:
+      "Parfums inspirés dès 50 DH, Pack Découverte 5×30 ml à 199 DH, paiement à la livraison partout au Maroc.",
     type: "website",
+    locale: "fr_MA",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    images: [{ url: OG_IMAGE, alt: "WA PERFUMES — parfums inspirés dès 50 DH" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WA PERFUMES — Le parfum devient une signature",
+    description:
+      "Parfums inspirés dès 50 DH, paiement à la livraison partout au Maroc.",
+    images: [OG_IMAGE],
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0E0A10" },
-    { media: "(prefers-color-scheme: light)", color: "#FAF5F0" },
+// Données structurées : uniquement des faits déjà affichés sur le site.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: `+${WHATSAPP_NUMBER}`,
+    contactType: "customer service",
+    availableLanguage: ["fr"],
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Comment commander chez WA PERFUMES ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Ajoutez vos parfums au panier ou composez le Pack Découverte, remplissez le formulaire, puis envoyez le message WhatsApp pré-rempli pour confirmer la commande.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Quel est le prix des parfums WA PERFUMES ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Les parfums sont proposés à 50 DH les 30 ml, 85 DH les 50 ml et 130 DH les 100 ml. Le Pack Découverte de 5 flacons de 30 ml est à 199 DH.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Comment payer et être livré ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Le paiement s'effectue à la livraison. Nous livrons partout au Maroc ; les modalités sont confirmées sur WhatsApp avant l'expédition.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Les parfums WA PERFUMES sont-ils les produits originaux des marques citées ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Non. Ce sont des créations inspirées de profils olfactifs connus, sans affiliation avec les marques citées à titre de référence.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Puis-je retourner un produit ?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Les retours sont acceptés sous 14 jours à compter de la réception, à condition que le produit soit dans son état d'origine, non ouvert et scellé.",
+      },
+    },
   ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F6ECDC",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,32 +152,22 @@ export default function RootLayout({
       >
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var stored = localStorage.getItem('wa-theme');
-                  var theme = stored ? stored : null;
-                  if (theme === 'dark' || theme === 'light') {
-                    document.documentElement.setAttribute('data-theme', theme);
-                  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                  } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                  }
-                } catch(e) {
-                  document.documentElement.setAttribute('data-theme', 'dark');
-                }
-              })();
-            `,
+            __html: `document.documentElement.setAttribute('data-theme','light');`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         <ThemeProvider>
           <LenisProvider>
-            <AnnouncementBar />
             <Navigation />
             <CartSlider />
             <WhatsAppDrawer />
-            <DraggableFab />
             <main>
               <PageTransition>{children}</PageTransition>
             </main>

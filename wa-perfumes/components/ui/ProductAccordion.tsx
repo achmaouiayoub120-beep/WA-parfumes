@@ -66,12 +66,14 @@ export function AccordionItem({ title, children, defaultOpen = false }: Accordio
 export function ProductAccordions() {
   return (
     <div className="w-full border-b border-[var(--color-border-faint)]">
-      <AccordionItem title="Ingrédients & Composition" defaultOpen={true}>
+      <AccordionItem title="À propos de ce parfum" defaultOpen={true}>
         <p>
-          Alcohol Denat., Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Coumarin, Citronellol, Geraniol, Citral, Benzyl Benzoate, Eugenol.
+          Création WA PERFUMES au profil olfactif inspiré d&apos;une fragrance
+          connue, sans affiliation avec la marque citée à titre de référence.
+          Il ne s&apos;agit pas du produit original de cette marque.
         </p>
         <p className="text-[0.75rem] text-[var(--color-text-subtle)] italic pt-1">
-          Formulation testée dermatologiquement. Élaborée dans le respect des normes internationales de haute parfumerie (IFRA).
+          La liste des ingrédients figure sur l&apos;emballage du produit.
         </p>
       </AccordionItem>
 
@@ -87,10 +89,9 @@ export function ProductAccordions() {
       <AccordionItem title="Livraison & Retours">
         <div className="space-y-2">
           <p>
-            <strong className="text-[var(--color-text)] font-medium">Livraison offerte</strong> sur l&apos;ensemble du Maroc en 2 à 4 jours ouvrés.
-          </p>
-          <p>
-            Chaque commande est préparée avec le plus grand soin et expédiée dans un <strong className="text-[var(--color-text)] font-medium">emballage discret</strong> et élégant avec échantillons de découverte offerts.
+            <strong className="text-[var(--color-text)] font-medium">Livraison partout au Maroc</strong>,
+            paiement à la livraison. Les modalités pratiques vous sont
+            confirmées sur WhatsApp avant l&apos;expédition.
           </p>
           <p>
             Retours acceptés sous <strong className="text-[var(--color-text)] font-medium">14 jours</strong> à compter de la réception, à condition que le produit soit dans son état d&apos;origine, non ouvert et scellé.

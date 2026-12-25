@@ -1,53 +1,44 @@
 import HeroVideo from '@/components/HeroVideo';
 import TrustBanner from '@/components/ui/TrustBanner';
 import CollectionShowcase from '@/components/sections/CollectionShowcase';
-import PackDiscoverySection from '@/components/sections/PackDiscoverySection';
+import FinderBanner from '@/components/sections/FinderBanner';
+import BestSellers from '@/components/sections/BestSellers';
+import DiscoveryBand from '@/components/sections/DiscoveryBand';
 import MenCollection from '@/components/sections/MenCollection';
 import WomenCollection from '@/components/sections/WomenCollection';
 import UnisexCollection from '@/components/sections/UnisexCollection';
+import MaisonSection from '@/components/sections/MaisonSection';
+import FaqSection from '@/components/sections/FaqSection';
 import Footer from '@/components/sections/Footer';
-import SectionWipe from '@/components/animations/SectionWipe';
-import ClientPreloader from '@/components/ui/ClientPreloader';
 
 export default function HomeContent() {
   return (
     <>
-      <ClientPreloader />
       <HeroVideo />
-      
-      {/* Bandeau de confiance */}
+      <section id="collections" aria-label="Nos collections">
+        <CollectionShowcase />
+      </section>
+      <FinderBanner />
+      <section id="best-sellers" aria-label="Nos best-sellers">
+        <BestSellers />
+      </section>
+      <DiscoveryBand />
       <TrustBanner />
-
-      <SectionWipe color="var(--color-bg-elevated)">
-        <section id="collections">
-          <CollectionShowcase />
-        </section>
-      </SectionWipe>
-
-      <SectionWipe color="#1A1020">
-        <section id="pack-decouverte">
-          <PackDiscoverySection />
-        </section>
-      </SectionWipe>
-
-      <SectionWipe color="#241323">
-        <section id="homme">
-          <MenCollection />
-        </section>
-      </SectionWipe>
-
-      <SectionWipe color="#3D1530">
-        <section id="femme">
-          <WomenCollection />
-        </section>
-      </SectionWipe>
-
-      <SectionWipe color="#1A1025">
-        <section id="unisexe">
-          <UnisexCollection />
-        </section>
-      </SectionWipe>
-
+      <section id="homme" aria-label="Collection WA Signature pour homme">
+        <MenCollection />
+      </section>
+      <section id="femme" aria-label="Collection WA Élégance pour femme">
+        <WomenCollection />
+      </section>
+      <section id="unisexe" aria-label="Collection WA Unisexe">
+        <UnisexCollection />
+      </section>
+      <section id="notre-maison" aria-label="Notre Maison">
+        <MaisonSection />
+      </section>
+      <section id="faq" aria-label="Questions fréquentes">
+        <FaqSection />
+      </section>
       <Footer />
     </>
   );

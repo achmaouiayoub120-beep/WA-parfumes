@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion, type Variants } from 'framer-motion';
+import { translateNoteId } from '@/lib/olfactory';
 
 export interface OlfactoryTimelineProps {
   topNotes: string[];
@@ -67,7 +68,7 @@ export function OlfactoryTimeline({
               Notes de Tête
             </h3>
             <p className="font-serif italic text-lg text-[var(--color-text)]">
-              {topNotes.join(', ')}
+              {topNotes.map(translateNoteId).join(', ')}
             </p>
           </div>
         </motion.div>
@@ -87,7 +88,7 @@ export function OlfactoryTimeline({
               Notes de Cœur
             </h3>
             <p className="font-serif italic text-lg text-[var(--color-text)]">
-              {heartNotes.join(', ')}
+              {heartNotes.map(translateNoteId).join(', ')}
             </p>
           </div>
         </motion.div>
@@ -107,7 +108,7 @@ export function OlfactoryTimeline({
               Notes de Fond
             </h3>
             <p className="font-serif italic text-lg text-[var(--color-text)]">
-              {baseNotes.join(', ')}
+              {baseNotes.map(translateNoteId).join(', ')}
             </p>
           </div>
         </motion.div>

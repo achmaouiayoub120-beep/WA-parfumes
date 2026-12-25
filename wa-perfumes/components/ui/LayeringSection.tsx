@@ -92,7 +92,7 @@ export default function LayeringSection({ currentProduct }: LayeringSectionProps
           <div className="relative w-[80px] h-[100px] flex-shrink-0 overflow-hidden rounded-md border border-[var(--color-border-faint)] bg-[var(--color-bg-card)]">
             <Image
               src={recommendedProduct.image}
-              alt={recommendedProduct.name}
+              alt={recommendedProduct.imageAlt || `Flacon ${recommendedProduct.name}, parfum WA PERFUMES`}
               fill
               className="object-cover"
               sizes="80px"
@@ -102,14 +102,14 @@ export default function LayeringSection({ currentProduct }: LayeringSectionProps
           {/* Product Info */}
           <div className="flex flex-col gap-1 min-w-0">
             <Link
-              href={`/product/${recommendedProduct.id}`}
+              href={`/product/${recommendedProduct.slug}`}
               className="text-base font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-200 truncate"
             >
               {recommendedProduct.name}
             </Link>
             {recommendedProduct.inspiredBy && (
               <p className="text-xs text-[var(--color-text-muted)] italic truncate">
-                Inspiré par {recommendedProduct.inspiredBy}
+                Profil inspiré de {recommendedProduct.inspiredBy} — sans affiliation
               </p>
             )}
             <p className="text-xs font-semibold text-[var(--color-accent)] tracking-wider mt-1">

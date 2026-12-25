@@ -8,6 +8,7 @@ import { useUIStore } from '@/store/useUIStore';
 import { useCartStore } from '@/store/useCartStore';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 import { useIsMounted } from '@/hooks/useIsMounted';
+import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 
 const VILLES_MAROC = [
   'Casablanca',
@@ -51,6 +52,16 @@ export default function WhatsAppDrawer() {
   
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Commande enregistrée côté serveur, en attente d'envoi WhatsApp par le
+  // client (lien explicite : compatible iOS, pas de window.open après await).
+  const [confirmed, setConfirmed] = useState<{
+    orderId: string;
+    whatsappUrl: string;
+    total: number;
+  } | null>(null);
+  const dialogRef = useAccessibleDialog<HTMLDivElement>(isOpen, () => {
+    if (!isLoading) closeWhatsApp();
+  });
 
   // Lock body scroll when open
   useEffect(() => {
@@ -100,9 +111,14 @@ export default function WhatsAppDrawer() {
           packDetails: details,
         }];
       } else if (items.length > 0) {
+        if (items.some((item) => !item.selectedVolume)) {
+          setError('Une contenance est manquante dans votre panier. Retirez l\'article concerné puis réessayez.');
+          setIsLoading(false);
+          return;
+        }
         itemsPayload = items.map((item) => ({
           productId: item.id,
-          volume: item.selectedVolume || '50ml',
+          volume: item.selectedVolume,
           quantity: item.quantity,
         }));
       } else {
@@ -128,18 +144,21 @@ export default function WhatsAppDrawer() {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Erreur lors de la création de la commande');
+      if (!res.ok || !data?.success || !data.orderData) {
+        throw new Error(
+          data?.error ||
+            "Votre commande n'a pas pu être enregistrée. Votre panier est conservé : réessayez ou contactez-nous sur WhatsApp.",
+        );
       }
 
       // 2. Construction du message WhatsApp
       const whatsappNum = WHATSAPP_NUMBER;
-      const orderId = data.orderId || `WA-${Date.now().toString().slice(-5)}`;
+      const orderId = data.orderId;
       const oData = data.orderData;
       
-      const message = `Bonjour W&A Perfumes,
+      const message = `Bonjour WA PERFUMES,
 
 Je souhaite confirmer ma commande :
 
@@ -157,19 +176,14 @@ Je souhaite confirmer ma commande :
 
 Merci.`;
 
-      // 3. Ouverture WhatsApp
-      window.open(`https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`, '_blank');
-      
-      // 4. Nettoyage
-      clearCart();
-      closeWhatsApp();
-      
-      // Réinitialiser le formulaire
-      setNom('');
-      setPhone('');
-      setVille('Casablanca');
-      setAutreVille('');
-      setAddress('');
+      // 3. Confirmation explicite : le client ouvre WhatsApp par un tap
+      // (geste utilisateur, non bloqué par iOS Safari). Le panier n'est
+      // vidé qu'après qu'il confirme l'envoi du message.
+      setConfirmed({
+        orderId,
+        whatsappUrl: `https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`,
+        total: oData.total,
+      });
       
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Impossible d'enregistrer la commande. Veuillez réessayer.";
@@ -197,11 +211,16 @@ Merci.`;
 
           {/* Drawer */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Finaliser votre commande"
+            tabIndex={-1}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 250, damping: 28 }}
-            className="fixed top-0 right-0 bottom-0 z-[151] w-full max-w-md flex flex-col bg-[var(--color-bg-elevated)] border-l border-[var(--color-border-faint)]"
+            className="fixed top-0 right-0 bottom-0 z-[151] w-[min(28rem,100vw)] max-w-[100vw] box-border flex flex-col bg-[var(--color-bg-elevated)] border-l border-[var(--color-border-faint)] outline-none"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-5 shrink-0 border-b border-[var(--color-border-faint)]">
@@ -232,8 +251,54 @@ Merci.`;
 
             {/* Error message */}
             {error && (
-              <div className="bg-red-500/10 text-red-500 text-xs px-6 py-3 border-b border-red-500/20">
-                {error}
+              <div role="alert" className="bg-red-500/10 text-red-500 text-xs px-6 py-3 border-b border-red-500/20">
+                <p>{error}</p>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[44px] underline underline-offset-4 font-medium"
+                >
+                  Nous écrire directement sur WhatsApp
+                </a>
+              </div>
+            )}
+
+            {confirmed && (
+              <div role="status" className="px-6 py-5 border-b border-[var(--color-border-faint)] bg-[var(--color-bg-card)]">
+                <p className="font-[family-name:var(--font-cormorant)] text-xl text-[var(--color-text)] mb-1">
+                  Commande {confirmed.orderId} enregistrée
+                </p>
+                <p className="text-xs leading-relaxed text-[var(--color-text-muted)] mb-4">
+                  Total : {confirmed.total} DH. Dernière étape : ouvrez WhatsApp et
+                  envoyez le message pré-rempli pour confirmer. Votre panier est
+                  conservé tant que vous n&apos;avez pas terminé.
+                </p>
+                <a
+                  href={confirmed.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[52px] flex items-center justify-center gap-2.5 text-[0.7rem] uppercase tracking-[0.25em] font-medium text-white bg-[#25D366] hover:bg-[#22c55e] transition-colors"
+                >
+                  <Send className="w-4 h-4" />
+                  Ouvrir WhatsApp et envoyer
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (whatsappContext?.type !== 'pack') clearCart();
+                    setConfirmed(null);
+                    setNom('');
+                    setPhone('');
+                    setVille('Casablanca');
+                    setAutreVille('');
+                    setAddress('');
+                    closeWhatsApp();
+                  }}
+                  className="w-full min-h-[44px] mt-2 text-[0.65rem] uppercase tracking-[0.2em] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                >
+                  Message envoyé — terminer
+                </button>
               </div>
             )}
 
@@ -247,14 +312,14 @@ Merci.`;
                   </p>
                   <div className="flex items-center gap-4">
                     <div className="relative w-16 h-16 shrink-0 rounded-md overflow-hidden bg-[var(--color-bg-elevated)] border border-[var(--color-accent-border)]">
-                      <Image src="/images/hero/hero-poster.jpg" alt="Pack Découverte" fill className="object-cover opacity-80" />
+                      <Image src="/images/discovery-box.jpg" alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml" fill className="object-cover opacity-80" />
                     </div>
                     <div>
                       <p className="font-[family-name:var(--font-cormorant)] text-base text-[var(--color-accent)] mb-1">
                         Coffret Découverte
                       </p>
                       <p className="text-[0.6rem] text-[var(--color-text-subtle)] leading-relaxed">
-                        5 Parfums W&A Signature & Elegance (30ml)
+                        5 Parfums WA Signature & Elegance (30ml)
                       </p>
                     </div>
                   </div>
@@ -277,12 +342,12 @@ Merci.`;
                     {items.map((item) => (
                       <div key={`${item.id}-${item.selectedVolume}`} className="flex items-center gap-3">
                         <div className="relative w-10 h-12 shrink-0 overflow-hidden rounded-sm bg-[var(--color-bg-elevated)]">
-                          <Image src={item.image} alt={item.name} fill className="object-cover" sizes="40px" />
+                          <Image src={item.image} alt={item.imageAlt || `Flacon ${item.name}, parfum WA PERFUMES`} fill className="object-cover" sizes="40px" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs truncate text-[var(--color-text)]">{item.name}</p>
                           <p className="text-[0.6rem] text-[var(--color-text-subtle)]">
-                            {item.selectedVolume} | Prix: {item.selectedPrice || item.price} DH | Qté: {item.quantity}
+                            {item.selectedVolume} | Prix: {item.selectedPrice} DH | Qté: {item.quantity}
                           </p>
                         </div>
                       </div>
@@ -326,7 +391,7 @@ Merci.`;
                     value={nom}
                     onChange={(e) => setNom(e.target.value)}
                     disabled={isLoading}
-                    className="w-full p-3.5 min-h-[44px] rounded-none text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
+                    className="w-full p-3.5 min-h-[44px] rounded-2xl text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
                   />
                 </div>
 
@@ -345,7 +410,7 @@ Merci.`;
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     disabled={isLoading}
-                    className="w-full p-3.5 min-h-[44px] rounded-none text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
+                    className="w-full p-3.5 min-h-[44px] rounded-2xl text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
                   />
                 </div>
 
@@ -359,7 +424,7 @@ Merci.`;
                     value={ville}
                     onChange={(e) => setVille(e.target.value)}
                     disabled={isLoading}
-                    className="w-full p-3.5 min-h-[44px] rounded-none text-base transition-colors duration-300 outline-none appearance-none cursor-pointer bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
+                    className="w-full p-3.5 min-h-[44px] rounded-2xl text-base transition-colors duration-300 outline-none appearance-none cursor-pointer bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
                     style={{
                       backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A9590' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
                       backgroundRepeat: 'no-repeat',
@@ -395,7 +460,7 @@ Merci.`;
                         value={autreVille}
                         onChange={(e) => setAutreVille(e.target.value)}
                         disabled={isLoading}
-                        className="w-full p-3.5 min-h-[44px] rounded-none text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
+                        className="w-full p-3.5 min-h-[44px] rounded-2xl text-base transition-colors duration-300 outline-none bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
                       />
                     </motion.div>
                   )}
@@ -416,19 +481,20 @@ Merci.`;
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     disabled={isLoading}
-                    className="w-full p-3.5 min-h-[44px] rounded-none text-base transition-colors duration-300 outline-none resize-y bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
+                    className="w-full p-3.5 min-h-[44px] rounded-2xl text-base transition-colors duration-300 outline-none resize-y bg-[var(--color-input-bg)] border border-[var(--color-input-border)] text-[var(--color-text)] focus:border-[var(--color-input-focus)] disabled:opacity-50"
                   />
                 </div>
               </form>
             </div>
 
             {/* Footer CTA */}
+            {!confirmed && (
             <div className="shrink-0 px-6 py-5 border-t border-[var(--color-border-faint)]">
               <button
                 type="submit"
                 form="whatsapp-form"
                 disabled={isLoading}
-                className="w-full py-4 min-h-[52px] flex items-center justify-center gap-2.5 text-[0.7rem] uppercase tracking-[0.25em] font-medium text-white rounded-none transition-all duration-300 hover:bg-[#22c55e] disabled:opacity-70 disabled:cursor-not-allowed bg-[#25D366] shadow-[0_4px_20px_rgba(37,211,102,0.25)] hover:shadow-[0_6px_28px_rgba(37,211,102,0.35)]"
+                className="w-full py-4 min-h-[52px] flex items-center justify-center gap-2.5 text-[0.7rem] uppercase tracking-[0.25em] font-medium text-white rounded-2xl transition-all duration-300 hover:bg-[#22c55e] disabled:opacity-70 disabled:cursor-not-allowed bg-[#25D366] shadow-[0_4px_20px_rgba(37,211,102,0.25)] hover:shadow-[0_6px_28px_rgba(37,211,102,0.35)]"
               >
                 {isLoading ? (
                   <>
@@ -453,6 +519,7 @@ Merci.`;
                 </span>
               </div>
             </div>
+            )}
           </motion.div>
         </>
       )}
