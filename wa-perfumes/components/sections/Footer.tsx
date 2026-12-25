@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { ArrowUp, MessageCircle } from 'lucide-react';
-import { WHATSAPP_NUMBER } from '@/lib/constants';
+import InstagramIcon from '@/components/ui/InstagramIcon';
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  WHATSAPP_CONTACT_URL,
+  WHATSAPP_DISPLAY,
+} from '@/lib/constants';
 import Logo from '@/components/ui/Logo';
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
@@ -25,7 +31,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: 'À Propos',
     links: [
       { label: 'Notre Maison', href: '/#notre-maison' },
-      { label: 'Contact', href: '/#contact' },
+      { label: 'Contact', href: '/contact' },
       { label: 'Mentions Légales', href: '/mentions-legales' },
     ],
   },
@@ -33,7 +39,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative overflow-hidden bg-[#14100c] text-[#f3e6cf]">
+    <footer className="relative overflow-hidden bg-[#14100c] text-[#f3e6cf]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,92,0.28),transparent_65%)]"
@@ -79,7 +85,7 @@ export default function Footer() {
             vous répondons directement.
           </p>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={WHATSAPP_CONTACT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#fbf4e7] px-6 text-sm font-semibold text-[#14100c] transition-transform duration-300 hover:-translate-y-0.5"
@@ -87,6 +93,29 @@ export default function Footer() {
             <MessageCircle size={18} aria-hidden="true" />
             Nous écrire sur WhatsApp
           </a>
+          <p className="mt-4 text-sm text-[#c9b896]">
+            WhatsApp {WHATSAPP_DISPLAY} · Instagram {INSTAGRAM_HANDLE}
+          </p>
+          <div className="mt-5 flex items-center gap-3">
+            <a
+              href={WHATSAPP_CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WA PERFUMES sur WhatsApp, ${WHATSAPP_DISPLAY}`}
+              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full border border-[rgba(230,201,140,0.45)] text-[#e6c98c] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <MessageCircle size={20} aria-hidden="true" />
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WA PERFUMES sur Instagram, ${INSTAGRAM_HANDLE}`}
+              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full border border-[rgba(230,201,140,0.45)] text-[#e6c98c] transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              <InstagramIcon size={20} />
+            </a>
+          </div>
           <p className="mt-4 text-sm text-[#c9b896]">Paiement à la livraison · Livraison partout au Maroc</p>
         </div>
       </div>

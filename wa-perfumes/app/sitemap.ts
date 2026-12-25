@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/collections/unisexe`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/pack-decouverte`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/finder`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/contact`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE_URL}/mentions-legales`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/cgv`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/confidentialite`, changeFrequency: 'yearly', priority: 0.3 },

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/sections/LegalPage';
-import { SITE_URL, WHATSAPP_NUMBER } from '@/lib/constants';
+import { SITE_URL, WHATSAPP_DISPLAY } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
@@ -38,7 +38,7 @@ export default function ConfidentialitePage() {
         {
           title: 'Vos droits',
           paragraphs: [
-            `Conformément à la loi marocaine n° 09-08 relative à la protection des données personnelles, vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous écrivant sur WhatsApp au +${WHATSAPP_NUMBER}.`,
+            `Conformément à la loi marocaine n° 09-08 relative à la protection des données personnelles, vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous écrivant sur WhatsApp au ${WHATSAPP_DISPLAY}.`,
           ],
         },
       ]}

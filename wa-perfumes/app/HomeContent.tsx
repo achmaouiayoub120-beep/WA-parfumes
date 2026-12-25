@@ -5,6 +5,7 @@ import FinderBanner from '@/components/sections/FinderBanner';
 import DiscoveryBand from '@/components/sections/DiscoveryBand';
 import MaisonSection from '@/components/sections/MaisonSection';
 import FaqSection from '@/components/sections/FaqSection';
+import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/sections/Footer';
 
 /**
@@ -30,6 +31,7 @@ export default function HomeContent() {
       <section id="faq" aria-label="Questions fréquentes">
         <FaqSection />
       </section>
+      <ContactSection />
       <Footer />
     </>
   );

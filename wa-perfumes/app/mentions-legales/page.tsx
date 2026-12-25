@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/sections/LegalPage';
-import { SITE_URL, WHATSAPP_NUMBER } from '@/lib/constants';
+import { SITE_URL, WHATSAPP_DISPLAY } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
@@ -21,7 +21,7 @@ export default function MentionsLegalesPage() {
             // À compléter par l'exploitant avant mise en production :
             // raison sociale, forme juridique, adresse, ICE et registre de commerce.
             "Les informations d'identification de l'exploitant (raison sociale, adresse et identifiants d'immatriculation) seront publiées sur cette page.",
-            `Contact : WhatsApp +${WHATSAPP_NUMBER}.`,
+            `Contact : WhatsApp ${WHATSAPP_DISPLAY}.`,
           ],
         },
         {

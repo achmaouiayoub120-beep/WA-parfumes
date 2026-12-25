@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/sections/LegalPage';
-import { SITE_URL, WHATSAPP_NUMBER } from '@/lib/constants';
+import { SITE_URL, WHATSAPP_DISPLAY } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: 'Conditions générales de vente',
@@ -43,7 +43,7 @@ export default function CgvPage() {
           title: 'Retours',
           paragraphs: [
             "Pour toute demande de retour, contactez-nous sur WhatsApp : les conditions et modalités vous seront confirmées avant tout renvoi.",
-            `Pour toute demande de retour, contactez-nous sur WhatsApp au +${WHATSAPP_NUMBER} en indiquant votre numéro de commande.`,
+            `Pour toute demande de retour, contactez-nous sur WhatsApp au ${WHATSAPP_DISPLAY} en indiquant votre numéro de commande.`,
           ],
         },
       ]}

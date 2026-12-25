@@ -10,7 +10,7 @@ import Navigation from "@/components/ui/Navigation";
 import CartSlider from "@/components/ui/CartSlider";
 import WhatsAppDrawer from "@/components/ui/WhatsAppDrawer";
 import PageTransition from "@/components/animations/PageTransition";
-import { SITE_URL, SITE_NAME, OG_IMAGE, WHATSAPP_NUMBER } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, OG_IMAGE, WHATSAPP_DISPLAY, INSTAGRAM_URL } from "@/lib/constants";
 
 const cormorant = Playfair_Display({
   subsets: ["latin"],
@@ -76,9 +76,10 @@ const organizationJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
+  sameAs: [INSTAGRAM_URL],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: `+${WHATSAPP_NUMBER}`,
+    telephone: WHATSAPP_DISPLAY,
     contactType: "customer service",
     availableLanguage: ["fr"],
   },

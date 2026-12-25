@@ -17,7 +17,7 @@ const LINKS = [
   { label: 'Notre Maison', href: '/#notre-maison' },
   { label: 'Finder', href: '/finder' },
   { label: 'Discovery Box', href: '/pack-decouverte' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 const COLLECTION_LINKS = [
