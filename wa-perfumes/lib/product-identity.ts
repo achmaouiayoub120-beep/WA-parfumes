@@ -15,7 +15,10 @@ export function slugifyProductName(name: string): string {
 }
 
 export function productImagePath(name: string): string {
-  return `/images/products/${slugifyProductName(name)}.webp`;
+  const slug = slugifyProductName(name);
+  // Image corrigée (Le Male Elixir) : nom versionné anti-cache.
+  if (slug === 'elixir-lavande') return '/images/products/elixir-lavande-v5.webp';
+  return `/images/products/${slug}.webp`;
 }
 
 export function productImageAlt(name: string, collection: string): string {
