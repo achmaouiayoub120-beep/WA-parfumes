@@ -18,7 +18,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '01',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Burberry Her Elixir',
+    inspiredBy: 'Burberry Her Elixir Eau de Parfum',
     description:
       "Un élixir somptueux de baies sombres et de jasmin envoûtant. Le cassis intense se mêle à un ambre chaleureux et un musc sensuel, créant un sillage à la fois espiègle et profondément séducteur. Pour la femme qui laisse une empreinte inoubliable.",
     price: 50,
@@ -46,7 +46,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '02',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Dolce&Gabbana Light Blue Eau Intense',
+    inspiredBy: 'Dolce & Gabbana Light Blue Eau Intense Femme',
     description:
       "L'élégance méditerranéenne intensifiée. La pomme Granny Smith croquante et le citron vif s'accordent avec un jasmin délicat et une rose blanche, reposant sur un lit de muscs chaleureux et de bois de cèdre crémeux. Telle une côte italienne baignée de soleil.",
     price: 50,
@@ -73,7 +73,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '03',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Kayali Vanilla 28',
+    inspiredBy: 'Kayali Vanilla | 28 Eau de Parfum',
     description:
       "Un chef-d'œuvre gourmand et sophistiqué : l'alliance envoûtante de la vanille riche et du sucre brun fondu, sublimée par la chaleur du bois ambré et la douceur du musc.",
     price: 50,
@@ -101,7 +101,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '04',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: "Givenchy L'Interdit Rouge",
+    inspiredBy: "Givenchy L'Interdit Rouge Eau de Parfum",
     description:
       "Une fragrance sulfureuse et envoûtante où la fraîcheur éclatante de l'orange sanguine et du gingembre s'embrase au contact d'un cœur floral opulent, sur un fond boisé chaud et captivant.",
     price: 50,
@@ -129,7 +129,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '05',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: "Dolce&Gabbana L'Impératrice",
+    inspiredBy: "Dolce & Gabbana L'Impératrice",
     description:
       "Une fraîcheur souveraine au cœur pétillant. Des notes fruitées éclatantes révèlent un bouquet délicat de fleurs fraîches et de jasmin, reposant sur un fond chaleureux de musc et de bois de santal. Une fragrance digne d'une impératrice.",
     price: 50,
@@ -156,7 +156,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '06',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Prada Paradoxe Intense',
+    inspiredBy: 'Prada Paradoxe Intense Eau de Parfum',
     description:
       "Un paradoxe de contrastes. Le néroli aérien rencontre l'ambre profond et une vanille addictive dans une composition singulière. Pure mais sensuelle, lumineuse mais profonde. Pour la femme aux multiples facettes.",
     price: 50,
@@ -184,7 +184,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '07',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Dolce&Gabbana The One',
+    inspiredBy: 'Dolce & Gabbana The One Eau de Parfum',
     description:
       "La féminité intemporelle par excellence. La pêche veloutée et le litchi s'ouvrent sur un cœur doré de lys et de jasmin, s'enrichissant d'un vétiver chaleureux et de vanille. Un classique qui traverse les époques avec une grâce infinie.",
     price: 50,
@@ -212,7 +212,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '08',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Mancera Coco Vanille',
+    inspiredBy: 'Mancera Coco Vanille Eau de Parfum',
     description:
       "Une gourmandise tropicale. L'onctuosité de la noix de coco s'enroule autour d'une vanille riche et d'un bois de santal chaleureux, créant un sillage à la fois exotique et réconfortant. Une escapade luxueuse vers une île baignée de soleil.",
     price: 50,
@@ -239,7 +239,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '09',
     collection: 'femme',
     gender: 'femme',
-    inspiredBy: 'Chanel Coco Mademoiselle Intense',
+    inspiredBy: 'Chanel Coco Mademoiselle Eau de Parfum Intense',
     description:
       "Une dose intense de patchouli, enveloppée par la chaleur de la vanille et de la fève tonka, et magnifiée par un cœur floral noble.",
     price: 50,

@@ -274,7 +274,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '09',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Dolce&Gabbana Light Blue Intense Pour Homme',
+    inspiredBy: 'Dolce & Gabbana Light Blue Intense Pour Homme',
     description:
       "La fraîcheur méditerranéenne intensifiée. Le genévrier vif et le pamplemousse givré rencontrent des accords marins aquatiques, portés par un bois d'ambre musqué. Comme une immersion dans des eaux cristallines sous le soleil d'Italie.",
     price: 50,
