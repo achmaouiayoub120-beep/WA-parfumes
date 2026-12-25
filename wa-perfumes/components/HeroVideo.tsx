@@ -37,25 +37,25 @@ export default function HeroVideo() {
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div ref={imgWrapRef} className="absolute inset-0 will-change-transform" style={{ transform: 'scale(1.06)' }}>
           <Image
-            src="/images/hero-video-poster.jpg"
-            alt="Flacon WA PERFUMES en lévitation dans une arche dorée, soie champagne et pétales"
+            src="/images/hero-model-poster-v2.jpg"
+            alt="Modèle WA PERFUMES vaporisant le parfum, anneau doré et soie champagne"
             fill
             priority
             sizes="100vw"
-            className="wa-hero-media object-cover sm:object-[68%_center]"
+            className="wa-hero-media object-cover sm:object-[58%_center]"
           />
           <video
-            className="wa-hero-video wa-hero-media absolute inset-0 h-full w-full object-cover sm:object-[68%_center]"
+            className="wa-hero-video wa-hero-media absolute inset-0 h-full w-full object-cover sm:object-[58%_center]"
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
-            poster="/images/hero-video-poster.jpg"
+            poster="/images/hero-model-poster-v2.jpg"
             aria-hidden="true"
           >
-            <source src="/videos/hero-wa.mp4" type="video/mp4" />
-            <source src="/videos/hero-wa.webm" type="video/webm" />
+            <source src="/videos/hero-model-v2.mp4" type="video/mp4" />
+            <source src="/videos/hero-model-v2.webm" type="video/webm" />
           </video>
         </div>
         {/* Mobile : voile localisé sous le texte du haut seulement, fondu à 46 %

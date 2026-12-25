@@ -792,7 +792,7 @@ body {
   .wa-hero-media {
     /* !important : le poster next/image fill pose height/inset en style inline */
     top: auto !important; bottom: 0; height: 66% !important;
-    object-position: 72% center;
+    object-position: 82% center;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 14%);
     mask-image: linear-gradient(to bottom, transparent 0, black 14%);
   }

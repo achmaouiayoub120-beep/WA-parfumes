@@ -16,8 +16,9 @@ export function slugifyProductName(name: string): string {
 
 export function productImagePath(name: string): string {
   const slug = slugifyProductName(name);
-  // Image corrigée (Le Male Elixir) : nom versionné anti-cache.
-  if (slug === 'elixir-lavande') return '/images/products/elixir-lavande-v5.webp';
+  // Images régénérées depuis vraies photos de référence (v9, 25 produits) : anti-cache.
+  const fidelityV9 = new Set(['ambre-nuit','ambre-royal','azur-mediterranee','baies-velours','bleu-nuit','bois-raffine','caramel-absolu','cedrat-boise','chypre-ambre','ecarlate-absolu','elixir-lavande','epice-noire','iris-noir','jardin-tropique','miel-cuir','neroli-blanc','nuit-cedre','or-liquide','orange-royale','riviera-soleil','rose-oud','santal-sacre','vanille-santal']);
+  if (fidelityV9.has(slug)) return `/images/products/${slug}-v9.webp`;
   // Image corrigée (vraie bouteille Kayali Yum Boujee Marshmallow) : nom versionné anti-cache.
   if (slug === 'marshmallow-velours') return '/images/products/marshmallow-velours-v2.webp';
   // Images régénérées depuis vraies photos de référence (v8) : noms versionnés anti-cache.
