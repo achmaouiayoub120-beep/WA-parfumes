@@ -52,7 +52,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '01',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Stronger With You Intensely',
+    inspiredBy: 'Emporio Armani Stronger With You Intensely',
     description:
       "Un oriental gourmand puissant qui vous enveloppe d'une irrésistible aura de chaleur. La lavande audacieuse rencontre le toffee sucré et la vanille, reposant sur un fond d'ambre fumé. Conçu pour l'homme qui s'impose avec assurance et laisse une empreinte inoubliable.",
     price: 50,
@@ -80,14 +80,14 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '02',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Le Male Elixir',
+    inspiredBy: 'Jean Paul Gaultier Le Male Elixir',
     description:
       "Un élixir enivrant qui efface la frontière entre douceur et masculinité brute. Une lavande riche s'entrelace avec un ambre miellé et une vanille fumée, créant un sillage impossible à ignorer. Pour l'homme qui incarne la séduction.",
     price: 50,
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/products/elixir-lavande.webp',
+    image: '/images/products/elixir-lavande-v5.webp',
     topNotes: ['lavender', 'mint'],
     heartNotes: ['honey', 'tonka', 'rose'],
     baseNotes: ['vanilla', 'amber', 'benzoin'],
@@ -108,7 +108,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '03',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Spicebomb Extreme',
+    inspiredBy: 'Viktor&Rolf Spicebomb Extreme',
     description:
       "Un cocktail explosif d'épices ardentes et de tabac sombre. Le poivre noir détonne contre la cannelle et le safran, s'adoucissant sur un fond fumé de cuir et d'oud. Plus qu'un parfum, une affirmation d'autorité.",
     price: 50,
@@ -136,7 +136,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '04',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Le Beau Paradise Garden',
+    inspiredBy: 'Jean Paul Gaultier Le Beau Paradise Garden Eau de Parfum',
     description:
       "Une évasion tropicale capturée dans un flacon d'exception. L'eau de coco vibrante et la feuille de figuier luxuriante dansent avec l'ylang-ylang exotique, soutenus par un fond chaleureux de bois de santal et d'ambre gris. Le paradis à chaque vaporisation.",
     price: 50,
@@ -164,7 +164,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '05',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: "La Nuit de L'Homme Le Parfum",
+    inspiredBy: "Yves Saint Laurent La Nuit de L'Homme Le Parfum",
     description:
       "Un chef-d'œuvre nocturne à l'élégance sombre. La cardamome mystérieuse et la lavande raffinée s'enveloppent d'un cèdre riche et d'un encens fumé. Conçu pour le gentleman nocturne qui révèle son magnétisme dans l'ombre.",
     price: 50,
@@ -191,7 +191,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '06',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Baccarat Rouge 540',
+    inspiredBy: 'Maison Francis Kurkdjian Baccarat Rouge 540',
     description:
       "Le joyau de la collection. Une fusion cristalline de safran et de jasmin drapée d'ambre et de bois de cèdre. Éthéré, hypnotique et universellement admiré. L'essence même du pur luxe, pour ceux qui n'ont besoin d'aucune présentation.",
     price: 50,
@@ -246,7 +246,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '08',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'The Most Wanted Parfum',
+    inspiredBy: 'Azzaro The Most Wanted Parfum',
     description:
       "Irrésistiblement addictif. Un toffee caramélisé et un accord chaleureux rencontrent un encens fumé et un ambre doré. Une fragrance au charme redoutable qui transforme chaque apparition en événement.",
     price: 50,
@@ -274,7 +274,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '09',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Light Blue Intense Pour Homme',
+    inspiredBy: 'Dolce&Gabbana Light Blue Intense Pour Homme',
     description:
       "La fraîcheur méditerranéenne intensifiée. Le genévrier vif et le pamplemousse givré rencontrent des accords marins aquatiques, portés par un bois d'ambre musqué. Comme une immersion dans des eaux cristallines sous le soleil d'Italie.",
     price: 50,
@@ -301,7 +301,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '10',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Scandal Absolu',
+    inspiredBy: 'Jean Paul Gaultier Scandal Absolu Parfum Intense Pour Homme',
     description:
       "L'audace à l'état pur. Une fusion provocante de caramel fondant et de cuir brut, soulignée par un vétiver sombre et une fève tonka chaleureuse. Pour l'homme qui bouscule les codes et impose ses propres règles.",
     price: 50,
@@ -329,7 +329,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '11',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'One Million Elixir',
+    inspiredBy: 'Paco Rabanne 1 Million Elixir Parfum Intense',
     description:
       "De l'or liquide. Un miel opulent et une vanille riche sont sublimés par une lavande aromatique et un patchouli profond. Une fragrance résolument luxueuse qui annonce votre présence avec éclat.",
     price: 50,
@@ -356,7 +356,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '12',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Imagination',
+    inspiredBy: 'Louis Vuitton Imagination',
     description:
       "Un voyage des sens. La fleur d'oranger délicate et le thé noir se posent sur un fond d'ambre et d'agrumes nobles. Une fragrance qui éveille les sens et nourrit l'imagination.",
     price: 50,
@@ -383,7 +383,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     number: '13',
     collection: 'homme',
     gender: 'homme',
-    inspiredBy: 'Boss Bottled Absolu',
+    inspiredBy: 'Hugo Boss Boss Bottled Absolu Parfum Intense',
     description:
       "La sophistication absolue distillée. La pomme chaleureuse et la cannelle se fondent harmonieusement dans un cœur de bois sombre et de patchouli terreux. Un parfum d'assurance sereine et de présence affirmée.",
     price: 50,
