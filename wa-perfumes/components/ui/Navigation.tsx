@@ -20,9 +20,9 @@ const LINKS = [
 ];
 
 const COLLECTION_LINKS = [
-  { label: 'WA Signature', href: '/#homme' },
-  { label: 'WA Élégance', href: '/#femme' },
-  { label: 'WA Unisexe', href: '/#unisexe' },
+  { label: 'WA Signature', href: '/collections/homme' },
+  { label: 'WA Élégance', href: '/collections/femme' },
+  { label: 'WA Unisexe', href: '/collections/unisexe' },
 ];
 
 export default function Navigation() {

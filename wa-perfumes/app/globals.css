@@ -242,10 +242,16 @@
    BASE STYLES
    ═══════════════════════════════════════════════════════ */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Dans @layer base : non-layered, ce reset écrasait toutes les utilities
+   Tailwind de marge/padding (breadcrumb sous le header, notes rognées,
+   contenances collées au bord). Le preflight Tailwind fait déjà ce reset ;
+   on le garde en base pour ne pas changer les rendus qui en dépendent. */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 }
 
 html {
@@ -777,6 +783,19 @@ body {
    Règles non-layered car le reset global * {margin:0;padding:0} écrase
    les utilities Tailwind de marge/padding. Desktop >=640px inchangé. */
 @media (max-width: 639px) {
+  /* Cadrage mobile : en plein écran portrait, la vidéo 16:9 est
+     zoomée au point que le flacon est énorme et son bouchon passe
+     derrière le titre. On ancre donc le média sur les 66 % bas de
+     l'écran (texte en haut sur fond champagne, flacon entier au
+     centre-bas), fondu en haut pour masquer la couture, et
+     object-position 72 % centre le flacon (à ~68 % dans la vidéo). */
+  .wa-hero-media {
+    /* !important : le poster next/image fill pose height/inset en style inline */
+    top: auto !important; bottom: 0; height: 66% !important;
+    object-position: 72% center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 14%);
+    mask-image: linear-gradient(to bottom, transparent 0, black 14%);
+  }
   .wa-hero-shell { padding-top: 6.25rem; padding-bottom: 2.25rem; }
   .wa-hero-copy { min-height: calc(100svh - 8.5rem); }
   .wa-hero-copy h1 { margin-top: 1rem; }

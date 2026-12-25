@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Pyramid } from '@/data/products/pyramids';
-import { getProductOlfactoryData, getNoteIcon } from '@/lib/olfactory';
+import { getProductOlfactoryData } from '@/lib/olfactory';
 
 interface EditorialOlfactoryProps {
   topNotes?: string[];
@@ -12,15 +12,10 @@ interface EditorialOlfactoryProps {
 }
 
 function NoteBadge({ note }: { note: string }) {
-  const icon = getNoteIcon(note);
   return (
-    <span className="inline-flex items-center gap-1.5 py-0.5">
-      {icon ? (
-        <span className="text-sm sm:text-base select-none leading-none opacity-90">{icon}</span>
-      ) : (
-        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)] shrink-0 opacity-80" />
-      )}
-      <span className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl md:text-3xl font-light text-[var(--color-text)]">
+    <span className="inline-flex max-w-full items-center gap-2 py-0.5">
+      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-gold)] opacity-80" />
+      <span className="break-words font-[family-name:var(--font-cormorant)] text-xl font-light text-[var(--color-text)] sm:text-2xl md:text-3xl">
         {note}
       </span>
     </span>
@@ -60,7 +55,7 @@ export default function EditorialOlfactory({
         {data.type === 'mainNotes' && data.mainNotes && (
           <div className="flex flex-col items-start text-left ml-2 md:ml-6">
             <span
-              className="text-[0.6rem] uppercase tracking-[0.35em] text-[var(--color-text-subtle)] mb-3"
+              className="text-[0.7rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)] mb-3"
               style={{ color: accentColor }}
             >
               Notes principales
@@ -91,7 +86,7 @@ export default function EditorialOlfactory({
           <>
             {/* Notes de Tête */}
             <div className="flex flex-col items-end text-right">
-              <span className="text-[0.6rem] uppercase tracking-[0.35em] text-[var(--color-text-subtle)] mb-3">
+              <span className="text-[0.7rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)] mb-3">
                 Notes de tête
               </span>
               <div className="flex flex-wrap items-center justify-end gap-x-3.5 gap-y-2.5">
@@ -117,7 +112,7 @@ export default function EditorialOlfactory({
             {/* Notes de Cœur */}
             <div className="flex flex-col items-start text-left ml-4 md:ml-10">
               <span
-                className="text-[0.6rem] uppercase tracking-[0.35em] mb-3"
+                className="text-[0.7rem] uppercase tracking-[0.3em] mb-3"
                 style={{ color: accentColor }}
               >
                 Notes de cœur
@@ -144,7 +139,7 @@ export default function EditorialOlfactory({
 
             {/* Notes de Fond */}
             <div className="flex flex-col items-end text-right mr-4 md:mr-8">
-              <span className="text-[0.6rem] uppercase tracking-[0.35em] text-[var(--color-text-subtle)] mb-3">
+              <span className="text-[0.7rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)] mb-3">
                 Notes de fond
               </span>
               <div className="flex flex-wrap items-center justify-end gap-x-3.5 gap-y-2.5">

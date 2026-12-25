@@ -2,7 +2,7 @@
  * Identité publique d'un produit : slug canonique et visuel propres à WA PERFUMES.
  * Slug = nom du produit en kebab-case, sans le préfixe « WA »
  * (ex. « WA Ambre Intense » -> « ambre-intense »).
- * Le coordinateur fournit les visuels dans public/images/products/<slug>.jpg.
+ * Le coordinateur fournit les visuels dans public/images/products/<slug>.webp.
  */
 export function slugifyProductName(name: string): string {
   return name
@@ -15,7 +15,7 @@ export function slugifyProductName(name: string): string {
 }
 
 export function productImagePath(name: string): string {
-  return `/images/products/${slugifyProductName(name)}.jpg`;
+  return `/images/products/${slugifyProductName(name)}.webp`;
 }
 
 export function productImageAlt(name: string, collection: string): string {

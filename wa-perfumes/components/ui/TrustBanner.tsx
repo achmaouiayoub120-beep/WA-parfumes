@@ -2,13 +2,10 @@ import Link from 'next/link';
 import { WHATSAPP_NUMBER } from '@/lib/constants';
 
 /**
- * Bandeau de confiance — uniquement des engagements déjà présents sur le
- * site (fiche produit / accordéons) : livraison partout au Maroc,
- * paiement à la livraison, conseils WhatsApp, retours sous 14 jours
- * pour un produit non ouvert et scellé. Aucun délai ni gratuité de
- * livraison n'est promis ici : les textes existants se contredisent
- * (24/48h vs 2 à 4 jours ouvrés, offerte ou non) — à trancher par
- * l'exploitant avant d'afficher une promesse chiffrée.
+ * Bandeau de confiance — formulations sans chiffres non confirmés :
+ * livraison partout au Maroc, paiement à la livraison, confirmation
+ * WhatsApp. Délai, frais et conditions de retour seront ajoutés ici
+ * quand l'exploitant les aura confirmés.
  */
 const ITEMS = [
   {
@@ -23,13 +20,13 @@ const ITEMS = [
   },
   {
     title: 'Conseils WhatsApp',
-    desc: 'Assistance dédiée 7j/7',
+    desc: 'Confirmation de commande sur WhatsApp',
     href: `https://wa.me/${WHATSAPP_NUMBER}`,
     external: true,
   },
   {
-    title: 'Retours sous 14 jours',
-    desc: 'Produit non ouvert et scellé',
+    title: 'Retours',
+    desc: 'Modalités confirmées sur WhatsApp',
     href: '/cgv',
   },
 ];
