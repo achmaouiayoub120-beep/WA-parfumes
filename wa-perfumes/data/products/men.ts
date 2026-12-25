@@ -362,7 +362,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/products/victoire-v7.webp',
+    image: '/images/products/victoire-v8.webp',
     topNotes: ['pineapple', 'bergamot', 'blackcurrant'],
     heartNotes: ['birch', 'patchouli', 'rose'],
     baseNotes: ['musk', 'oakmoss', 'ambergris'],

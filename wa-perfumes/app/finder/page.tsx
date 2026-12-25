@@ -92,7 +92,7 @@ const QUESTIONS: Question[] = [
         value: 'floral',
         label: 'Floral',
         hint: 'Rose, jasmin, lys',
-        image: '/images/products/lys-ambre-v7.webp',
+        image: '/images/products/lys-ambre-v8.webp',
         imageAlt: 'Univers floral WA PERFUMES',
       },
       {
@@ -141,7 +141,7 @@ const QUESTIONS: Question[] = [
         value: 'occasion',
         label: 'Les grandes occasions',
         hint: 'Événements, moments qui comptent',
-        image: '/images/products/cristal-ambre-v7.webp',
+        image: '/images/products/cristal-ambre-v8.webp',
         imageAlt: 'Éclat des grandes occasions WA PERFUMES',
       },
     ],
@@ -162,7 +162,7 @@ const QUESTIONS: Question[] = [
         value: 'present',
         label: 'Présent',
         hint: 'On le remarque, sans excès',
-        image: '/images/products/vetiver-eternel-v7.webp',
+        image: '/images/products/vetiver-eternel-v8.webp',
         imageAlt: 'Sillage présent WA PERFUMES',
       },
       {
