@@ -299,6 +299,7 @@ body {
   color: var(--color-text);
   overflow-x: hidden;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 ::selection {
@@ -590,10 +591,16 @@ body {
   }
 }
 
-/* ── Touch-friendly minimum targets ── */
-@media (pointer: coarse) {
-  button, a, [role="button"], input, select {
-    min-height: 44px;
+/* ── Touch-friendly minimum targets ──
+   Dans @layer base : non-layered, cette règle écrasait les utilities
+   Tailwind min-h-* sur tout écran tactile (cartes Finder réduites à
+   44px sur téléphone, labels coupés) alors que le desktop, pointer
+   fine, affichait la bonne hauteur. */
+@layer base {
+  @media (pointer: coarse) {
+    button, a, [role="button"], input, select {
+      min-height: 44px;
+    }
   }
 }
 
@@ -709,6 +716,10 @@ body {
     radial-gradient(1000px 700px at 110% 68%, rgba(201, 164, 92, 0.2), transparent 60%),
     linear-gradient(180deg, #f9f0df 0%, #f6ecdc 38%, #f3e5cd 72%, #f8efdd 100%);
   background-attachment: fixed;
+}
+/* iOS Safari : background-attachment fixed est cassé/jank — scroll sur tactile */
+@media (pointer: coarse) {
+  body { background-attachment: scroll; }
 }
 
 .wa-serif { font-family: var(--font-serif); }

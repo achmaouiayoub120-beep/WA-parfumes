@@ -331,7 +331,7 @@ export default function PerfumeFinder() {
       };
 
   return (
-    <main className="relative overflow-x-clip px-5 pb-20 pt-24 sm:px-8 md:pt-36">
+    <main className="relative overflow-x-clip px-5 pb-14 pt-[92px] sm:px-8 sm:pb-20 sm:pt-24 md:pt-36">
       {/* Halo champagne + arche décorative */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-10 h-[560px] w-[min(92vw,760px)] -translate-x-1/2 rounded-t-full border border-[rgba(168,124,52,0.22)]" />
@@ -344,17 +344,17 @@ export default function PerfumeFinder() {
         {/* En-tête + progression */}
         <div className="text-center">
           <p className="wa-eyebrow">Finder WA PERFUMES</p>
-          <h1 className="wa-serif mt-3 text-[2rem] font-medium leading-[1.05] text-[var(--wa-ink)] sm:text-5xl md:text-6xl">
+          <h1 className="wa-serif mt-2 text-[1.7rem] font-medium leading-[1.08] text-[var(--wa-ink)] sm:mt-3 sm:text-5xl md:text-6xl">
             {done ? 'Votre signature olfactive' : 'Trouvez votre parfum'}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[0.98rem] leading-relaxed text-[#6b5d4f]">
+          <p className="mx-auto mt-2 max-w-xl text-[0.9rem] leading-snug text-[#6b5d4f] sm:mt-4 sm:text-[0.98rem] sm:leading-relaxed">
             {done
               ? 'Trois créations choisies selon vos réponses, parmi les 32 parfums du catalogue.'
               : 'Quatre questions, une minute — et nous choisissons dans le catalogue selon vos goûts.'}
           </p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-xl" aria-hidden="true">
+        <div className="mx-auto mt-5 max-w-xl sm:mt-8" aria-hidden="true">
           <div className="h-[3px] overflow-hidden rounded-full bg-[rgba(168,124,52,0.18)]">
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#c9a45c] to-[#7d5a20] transition-[width] duration-500 ease-out"
@@ -373,15 +373,15 @@ export default function PerfumeFinder() {
               key={`q-${step}`}
               {...fade}
               transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-10 max-w-3xl"
+              className="mx-auto mt-6 max-w-3xl sm:mt-10"
               aria-live="polite"
             >
-              <h2 className="wa-serif text-center text-3xl font-medium text-[var(--wa-ink)] sm:text-4xl">
+              <h2 className="wa-serif text-center text-[1.55rem] font-medium leading-tight text-[var(--wa-ink)] sm:text-4xl">
                 {question.question}
               </h2>
 
               <div
-                className={`mt-8 grid gap-3 sm:gap-4 ${
+                className={`mt-5 grid gap-2.5 sm:mt-8 sm:gap-4 ${
                   question.options.length > 3 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'
                 }`}
                 role="radiogroup"
@@ -398,7 +398,7 @@ export default function PerfumeFinder() {
                       role="radio"
                       aria-checked={selected}
                       onClick={() => choose(option.value)}
-                      className={`group relative min-h-[118px] overflow-hidden rounded-[1.4rem] text-left shadow-[0_18px_40px_-22px_rgba(84,58,26,0.55)] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a87c34] focus-visible:ring-offset-2 sm:min-h-[190px] ${
+                      className={`group relative ${question.options.length > 3 ? 'min-h-[98px]' : 'min-h-[104px]'} overflow-hidden rounded-[1.4rem] text-left shadow-[0_18px_40px_-22px_rgba(84,58,26,0.55)] transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a87c34] focus-visible:ring-offset-2 sm:min-h-[190px] ${
                         wide ? 'col-span-2 sm:col-span-1' : ''
                       } ${question.options.length > 3 ? 'sm:col-span-1' : ''} ${
                         selected
@@ -414,7 +414,7 @@ export default function PerfumeFinder() {
                         className="object-cover transition duration-700 group-hover:scale-105"
                       />
                       <span className="absolute inset-0 bg-gradient-to-t from-[rgba(23,19,16,0.82)] via-[rgba(23,19,16,0.18)] to-transparent" />
-                      <span className="absolute inset-x-0 bottom-0 flex min-h-[56px] items-end justify-between gap-2 p-4">
+                      <span className="absolute inset-x-0 bottom-0 flex min-h-[56px] items-end justify-between gap-2 p-3.5 sm:p-4">
                         <span>
                           <span className="block text-[1.02rem] font-semibold leading-tight text-[#fff8ea]">
                             {option.label}
@@ -438,7 +438,7 @@ export default function PerfumeFinder() {
                 })}
               </div>
 
-              <div className="mt-8 flex items-center justify-between">
+              <div className="mt-5 flex items-center justify-between sm:mt-8">
                 <button
                   type="button"
                   onClick={() => setStep(Math.max(0, step - 1))}
@@ -464,12 +464,12 @@ export default function PerfumeFinder() {
               key="result"
               {...fade}
               transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-10"
+              className="mt-6 sm:mt-10"
               aria-live="polite"
             >
               {results[0] && (
                 <article className="wa-glass grid overflow-hidden rounded-[1.8rem] md:grid-cols-2">
-                  <div className="relative aspect-[4/5] max-h-[560px] w-full md:aspect-auto md:min-h-[520px]">
+                  <div className="relative aspect-[5/4] w-full sm:aspect-[4/5] sm:max-h-[560px] md:aspect-auto md:min-h-[520px]">
                     <Image
                       src={results[0].product.image}
                       alt={results[0].product.imageAlt ?? `Flacon ${results[0].product.name}`}
@@ -483,7 +483,7 @@ export default function PerfumeFinder() {
                       <Sparkles size={14} /> Notre premier choix
                     </span>
                   </div>
-                  <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-11">
+                  <div className="flex flex-col justify-center p-5 sm:p-9 lg:p-11">
                     <p className="wa-eyebrow">
                       {results[0].product.collection === 'homme'
                         ? 'Collection Signature'
@@ -515,7 +515,7 @@ export default function PerfumeFinder() {
                     </ul>
                     <p className="mt-6 text-[1.05rem] font-semibold text-[var(--wa-ink)]">
                       dès {results[0].product.volumes[0].price} DH
-                      <span className="ml-2 text-sm font-medium text-[#6b5d4f]">
+                      <span className="mt-1 block text-[0.82rem] font-medium text-[#6b5d4f] sm:ml-2 sm:mt-0 sm:inline sm:text-sm">
                         {results[0].product.volumes
                           .map((v) => `${v.size} · ${v.price} DH`)
                           .join('  —  ')}
@@ -545,7 +545,7 @@ export default function PerfumeFinder() {
                 {results.slice(1).map(({ product, reasons }) => (
                   <article key={product.id} className="wa-card overflow-hidden">
                     <div className="flex">
-                      <div className="relative w-[38%] shrink-0">
+                      <div className="relative min-h-[190px] w-[38%] shrink-0">
                         <Image
                           src={product.image}
                           alt={product.imageAlt ?? `Flacon ${product.name}`}
@@ -575,13 +575,13 @@ export default function PerfumeFinder() {
                           <button
                             type="button"
                             onClick={() => addToCart(product)}
-                            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[var(--wa-ink)] px-4 text-[0.85rem] font-semibold text-[#fbf4e7] transition hover:bg-[#33261a]"
+                            className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[var(--wa-ink)] px-4 text-[0.85rem] font-semibold text-[#fbf4e7] transition hover:bg-[#33261a]"
                           >
                             <ShoppingBag size={15} /> Ajouter
                           </button>
                           <Link
                             href={`/product/${product.slug}`}
-                            className="inline-flex min-h-[48px] items-center rounded-full border border-[rgba(27,20,14,0.28)] px-4 text-[0.85rem] font-semibold text-[var(--wa-ink)] transition hover:bg-[rgba(255,253,248,0.9)]"
+                            className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-[rgba(27,20,14,0.28)] px-4 text-[0.85rem] font-semibold text-[var(--wa-ink)] transition hover:bg-[rgba(255,253,248,0.9)]"
                           >
                             Voir
                           </Link>
@@ -611,7 +611,7 @@ export default function PerfumeFinder() {
                     testez vos favoris avant de choisir votre grand flacon.
                   </p>
                 </div>
-                <Link href="/pack-decouverte" className="wa-btn-dark shrink-0">
+                <Link href="/pack-decouverte" className="wa-btn-dark w-full shrink-0 sm:w-auto">
                   Découvrir le coffret <ArrowRight size={16} />
                 </Link>
               </div>

@@ -150,7 +150,7 @@ export default function RootLayout({
     >
       <head />
       <body
-        className="antialiased min-h-screen overflow-x-hidden"
+        className="antialiased min-h-dvh overflow-x-hidden"
         style={{
           backgroundColor: 'var(--color-bg)',
           color: 'var(--color-text)',
