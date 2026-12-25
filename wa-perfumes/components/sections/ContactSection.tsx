@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import InstagramIcon from '@/components/ui/InstagramIcon';
+import ContactBackground from '@/components/sections/ContactBackground';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import {
   INSTAGRAM_HANDLE,
@@ -24,6 +25,8 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
       aria-label="Contacter WA PERFUMES"
       className={`relative overflow-hidden ${page ? 'pt-28 sm:pt-36' : ''}`}
     >
+      {/* Background vidéo fourni par Ayoub : arche champagne, soie, flacon WA */}
+      <ContactBackground />
       {/* Halo champagne + anneau orbital, écho de la maquette */}
       <div
         aria-hidden="true"
