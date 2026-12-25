@@ -38,7 +38,7 @@ export function IntensityGauge({
 
   return (
     <div className={`flex items-center justify-between w-full gap-4 ${className}`}>
-      <span className="text-[0.6rem] tracking-[0.3em] uppercase text-[var(--color-text-subtle)] font-medium select-none">
+      <span className="text-[11px] tracking-[0.24em] uppercase text-[var(--color-text-subtle)] font-medium select-none">
         {label}
       </span>
       <div

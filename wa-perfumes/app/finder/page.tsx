@@ -475,8 +475,7 @@ export default function PerfumeFinder() {
                       alt={results[0].product.imageAlt ?? `Flacon ${results[0].product.name}`}
                       fill
                       priority
-                      unoptimized
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 92vw, 50vw"
                       className="object-cover"
                     />
                     <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[rgba(23,19,16,0.82)] px-3.5 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#f3dfae]">
@@ -550,8 +549,7 @@ export default function PerfumeFinder() {
                           src={product.image}
                           alt={product.imageAlt ?? `Flacon ${product.name}`}
                           fill
-                          unoptimized
-                          sizes="(max-width: 640px) 38vw, 220px"
+                              sizes="(max-width: 640px) 38vw, 220px"
                           className="object-cover"
                         />
                       </div>
@@ -559,7 +557,7 @@ export default function PerfumeFinder() {
                         <h4 className="wa-serif text-[1.35rem] font-medium leading-tight text-[var(--wa-ink)]">
                           {product.name.replace(/^WA\s+/, '')}
                         </h4>
-                        <p className="mt-1 truncate text-[0.82rem] italic text-[#6b5d4f]">
+                        <p className="mt-1 line-clamp-2 text-[0.82rem] italic text-[#6b5d4f]">
                           Inspiré de {product.inspiredBy}
                         </p>
                         <p className="mt-2.5 text-[0.8rem] leading-relaxed text-[#6b5d4f]">

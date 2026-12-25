@@ -101,7 +101,7 @@ export default async function CollectionPage({
 
   return (
     <>
-      <main className="wa-container pb-20 pt-28 sm:pt-32">
+      <main className="wa-container pb-20 pt-24 sm:pt-32">
         <nav
           aria-label="Fil d’Ariane"
           className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
@@ -120,7 +120,7 @@ export default async function CollectionPage({
         </nav>
 
         <div className="relative mt-2 overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
-          <div className="relative aspect-[16/10] sm:aspect-[21/9]">
+          <div className="relative aspect-[16/7] sm:aspect-[21/9]">
             <Image
               src={collection.image}
               alt={collection.imageAlt}
@@ -130,14 +130,14 @@ export default async function CollectionPage({
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[rgba(23,15,9,0.78)] via-[rgba(23,15,9,0.38)] to-transparent" />
-            <div className="absolute inset-0 flex flex-col justify-center p-6 text-[#fbf4e7] sm:p-10">
+            <div className="absolute inset-0 flex flex-col justify-center p-5 text-[#fbf4e7] sm:p-10">
               <p className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-[#e8d7b8]">
                 {collection.eyebrow}
               </p>
-              <h1 className="wa-serif mt-2 text-[2.4rem] font-medium leading-tight sm:text-[3.4rem]">
+              <h1 className="wa-serif mt-1 text-[2rem] font-medium leading-tight sm:mt-2 sm:text-[3.4rem]">
                 {collection.title}
               </h1>
-              <p className="wa-serif mt-1 text-[1.25rem] italic text-[#f3e6cf]">
+              <p className="wa-serif mt-0.5 text-[1.05rem] italic text-[#f3e6cf] sm:mt-1 sm:text-[1.25rem]">
                 {collection.tagline}
               </p>
               <p className="mt-3 hidden max-w-[460px] text-sm leading-relaxed text-[#f3e6cf] sm:block">
@@ -147,9 +147,9 @@ export default async function CollectionPage({
           </div>
         </div>
 
-        <p className="wa-lead mt-6 max-w-[640px] sm:hidden">{collection.description}</p>
+        <p className="wa-lead mt-4 hidden max-w-[640px]">{collection.description}</p>
 
-        <div className="mt-8">
+        <div className="mt-4 sm:mt-8">
           <CollectionGrid products={collection.products} />
         </div>
 

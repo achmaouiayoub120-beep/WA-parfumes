@@ -71,9 +71,9 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <label className="relative flex-1">
+      <div className="flex flex-col gap-3 sm:gap-4">
+        <div className="flex flex-row items-center gap-2 sm:gap-3">
+          <label className="relative min-w-0 flex-1">
             <span className="sr-only">Rechercher un parfum ou une inspiration</span>
             <Search
               size={18}
@@ -81,10 +81,11 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
               className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
             />
             <input
-              type="search"
+              type="text"
+              inputMode="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un parfum, une inspiration…"
+              placeholder="Rechercher…"
               className="min-h-[48px] w-full rounded-full border border-[rgba(168,124,52,0.35)] bg-[rgba(255,253,248,0.85)] py-3 pl-11 pr-11 text-sm text-[var(--wa-ink)] outline-none placeholder:text-[var(--color-text-muted)] focus:border-[var(--wa-gold-deep)]"
             />
             {query && (
@@ -99,11 +100,12 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
             )}
           </label>
           <label className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-            <span className="shrink-0 font-medium">Trier</span>
+            <span className="hidden shrink-0 font-medium sm:inline">Trier</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
-              className="min-h-[48px] rounded-full border border-[rgba(168,124,52,0.35)] bg-[rgba(255,253,248,0.85)] px-4 py-3 text-sm text-[var(--wa-ink)] outline-none focus:border-[var(--wa-gold-deep)]"
+              aria-label="Trier les parfums"
+              className="min-h-[48px] w-[150px] rounded-full border border-[rgba(168,124,52,0.35)] bg-[rgba(255,253,248,0.85)] px-3 py-3 text-sm text-[var(--wa-ink)] outline-none focus:border-[var(--wa-gold-deep)] sm:w-auto sm:px-4"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -114,12 +116,12 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par famille olfactive">
+        <div className="-mx-1 flex flex-nowrap items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filtrer par famille olfactive">
           <button
             type="button"
             onClick={() => setFamily(null)}
             aria-pressed={family === null}
-            className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+            className={`min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
               family === null
                 ? 'border-[var(--wa-ink)] bg-[var(--wa-ink)] text-[#fbf4e7]'
                 : 'border-[rgba(168,124,52,0.4)] bg-[rgba(255,253,248,0.7)] text-[var(--wa-ink)] hover:border-[var(--wa-gold-deep)]'
@@ -133,7 +135,7 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
               type="button"
               onClick={() => setFamily(family === id ? null : id)}
               aria-pressed={family === id}
-              className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+              className={`min-h-[44px] shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 family === id
                   ? 'border-[var(--wa-ink)] bg-[var(--wa-ink)] text-[#fbf4e7]'
                   : 'border-[rgba(168,124,52,0.4)] bg-[rgba(255,253,248,0.7)] text-[var(--wa-ink)] hover:border-[var(--wa-gold-deep)]'
@@ -168,7 +170,7 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
           d&apos;inspiration ou réinitialisez les filtres.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 sm:mt-6 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
