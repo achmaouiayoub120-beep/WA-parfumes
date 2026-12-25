@@ -4,7 +4,7 @@ import Link from 'next/link';
  * Logo officiel WA PERFUMES — fichier exact fourni par Ayoub,
  * utilisé sans redessin ni déformation (object-contain).
  */
-export const OFFICIAL_LOGO_PATH = '/images/logo-wa-perfumes-official-trimmed.png';
+export const OFFICIAL_LOGO_PATH = '/images/logo-wa-perfumes-official.png';
 
 export default function Logo({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
   return (

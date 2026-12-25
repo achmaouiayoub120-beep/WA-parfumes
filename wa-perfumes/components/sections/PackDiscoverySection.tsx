@@ -100,10 +100,10 @@ const ProductCard = memo(({
       </div>
       
       <div className={`p-3 sm:p-4 text-center ${large ? 'md:p-6' : ''}`}>
-        <p className="text-[var(--color-text-subtle)] text-[0.65rem] uppercase tracking-widest mb-1">{product.collection}</p>
-        <h3 className={`font-[family-name:var(--font-cormorant)] text-[var(--color-text)] ${large ? 'text-xl' : 'text-base sm:text-lg'} font-light line-clamp-1`}>{product.name}</h3>
-        <p className="text-[var(--color-text-muted)] text-xs mt-1 truncate max-w-full px-1">{getCardNotes(product, 2).join(', ')}</p>
-        <p className="text-[var(--color-text-muted)] text-[0.65rem] mt-1">30 ml dans le coffret · dès {product.price} DH à l&apos;unité</p>
+        <p className="text-[var(--color-text-subtle)] text-[0.72rem] uppercase tracking-widest mb-1">{product.collection}</p>
+        <h3 className={`font-[family-name:var(--font-cormorant)] text-[var(--color-text)] ${large ? 'text-xl' : 'text-base sm:text-lg'} font-light leading-snug line-clamp-2 min-h-[2.6em] sm:min-h-0 sm:line-clamp-1`}>{product.name}</h3>
+        <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-snug line-clamp-2 max-w-full px-1">{getCardNotes(product, 2).join(', ')}</p>
+        <p className="text-[var(--color-text-muted)] text-[0.72rem] mt-1">30 ml dans le coffret · dès {product.price} DH à l&apos;unité</p>
       </div>
     </motion.div>
   );
@@ -301,10 +301,10 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
                   {selectedProducts.length}
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-[0.68rem] font-semibold tracking-wide uppercase text-[var(--color-text)]">
+                  <span className="text-[0.75rem] font-semibold tracking-wide uppercase text-[var(--color-text)]">
                     Coffret {selectedProducts.length}/5
                   </span>
-                  <span className="text-[0.58rem] text-[var(--color-silver)] font-medium">
+                  <span className="text-[0.72rem] text-[var(--color-silver)] font-medium">
                     199 DH
                   </span>
                 </div>
@@ -355,7 +355,7 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
                       <h3 className="font-[family-name:var(--font-cormorant)] text-xl text-[var(--color-text)]">
                         Votre Coffret Découverte
                       </h3>
-                      <p className="text-[0.65rem] text-[var(--color-text-muted)] uppercase tracking-wider">
+                      <p className="text-[0.72rem] text-[var(--color-text-muted)] uppercase tracking-wider">
                         5 flacons de 30ml — 199 DH
                       </p>
                     </div>

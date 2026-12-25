@@ -312,7 +312,7 @@ Merci.`;
                   </p>
                   <div className="flex items-center gap-4">
                     <div className="relative w-16 h-16 shrink-0 rounded-md overflow-hidden bg-[var(--color-bg-elevated)] border border-[var(--color-accent-border)]">
-                      <Image src="/images/discovery-box.jpg" alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml" fill className="object-cover opacity-80" />
+                      <Image src="/images/discovery-box-v4.jpg" alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml" fill className="object-cover opacity-80" />
                     </div>
                     <div>
                       <p className="font-[family-name:var(--font-cormorant)] text-base text-[var(--color-accent)] mb-1">

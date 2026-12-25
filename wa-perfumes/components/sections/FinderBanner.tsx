@@ -23,18 +23,13 @@ export default function FinderBanner() {
             </div>
             <div className="relative min-h-[260px] md:min-h-[340px]">
               <Image
-                src="/images/finder.jpg"
+                src="/images/finder-v4.jpg"
                 alt="Flacon WA PERFUMES dans une lumière dorée et florale"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[rgba(251,244,231,0.55)] to-transparent md:from-[rgba(251,244,231,0.85)]" />
-              <p className="wa-serif absolute bottom-6 right-6 text-right text-[1.4rem] italic leading-snug text-[#fff8ea] drop-shadow-[0_2px_14px_rgba(23,15,9,0.65)] sm:text-[1.7rem]">
-                Your Scent.
-                <br />
-                Your Signature.
-              </p>
             </div>
           </div>
         </div>

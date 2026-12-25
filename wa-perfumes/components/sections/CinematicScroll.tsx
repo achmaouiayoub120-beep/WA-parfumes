@@ -73,7 +73,7 @@ export default function CinematicScroll() {
         {/* Couche 1 — liquide doré (visuel maison existant, zoom au scroll) */}
         <div className="wa-cine-liquid" aria-hidden="true">
           <Image
-            src="/images/maison-wa.jpg"
+            src="/images/maison-wa-v4.jpg"
             alt=""
             fill
             sizes="100vw"
