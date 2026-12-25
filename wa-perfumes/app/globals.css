@@ -744,6 +744,10 @@ body {
   transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s;
 }
 .wa-card:hover { transform: translateY(-6px); box-shadow: var(--color-card-shadow-hover); }
+/* Non-layered : le reset global * {padding:0} écrasait les utilitaires Tailwind,
+   prix « dès 50 DH » rogné sur les cartes. Padding explicite ici. */
+.wa-card-body { padding: 1rem; }
+@media (min-width: 640px) { .wa-card-body { padding: 1.25rem; } }
 .wa-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .wa-no-scrollbar::-webkit-scrollbar { display: none; }
 
@@ -957,3 +961,6 @@ body {
   .wa-cine.is-live .wa-cine-note { position: static; opacity: 1; transform: none; white-space: normal; }
   .wa-cine-progress { display: none !important; }
 }
+
+/* Hero vidéo : poster fixe si reduced-motion */
+@media (prefers-reduced-motion: reduce) { .wa-hero-video { display: none; } }
