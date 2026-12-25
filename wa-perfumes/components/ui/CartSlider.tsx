@@ -114,13 +114,13 @@ export default function CartSlider() {
                   {items.map((item) => (
                     <div key={`${item.id}-${item.selectedVolume}`} className="py-4 flex gap-4">
                       {/* Product Image */}
-                      <div className="relative w-18 h-22 sm:w-20 sm:h-24 bg-[var(--color-bg-card)] rounded-md shrink-0 overflow-hidden border border-[var(--color-border-faint)]">
+                      <div className="relative h-[88px] w-[72px] shrink-0 overflow-hidden rounded-md border border-[var(--color-border-faint)] bg-[var(--color-bg-card)]">
                         <Image
                           src={item.image}
                           alt={item.imageAlt || `Flacon ${item.name}, parfum WA PERFUMES`}
                           fill
                           className="object-cover"
-                          sizes="80px"
+                          sizes="72px"
                         />
                       </div>
 
@@ -146,7 +146,7 @@ export default function CartSlider() {
                             {item.selectedVolume}
                           </p>
                           {getCardNotes(item, 2).length > 0 && (
-                            <p className="text-[10px] text-[var(--color-text-muted)] line-clamp-1 mt-0.5 italic">
+                            <p className="mt-0.5 line-clamp-1 text-[11px] italic text-[var(--color-text-muted)]">
                               {getCardNotes(item, 2).join(', ')}
                             </p>
                           )}
@@ -182,6 +182,37 @@ export default function CartSlider() {
               )}
             </div>
 
+            {/* Cross-sell Discovery Box : composition des 5 parfums sur la
+                page dédiée (un ajout direct sans choix serait trompeur). */}
+            {items.length > 0 && (
+              <div className="border-t border-[var(--color-border-subtle)] px-6 py-4">
+                <Link
+                  href="/pack-decouverte"
+                  onClick={closeCart}
+                  className="flex min-h-[72px] items-center gap-4 rounded-2xl border border-[rgba(168,124,52,0.35)] bg-[rgba(255,253,248,0.6)] p-3 transition-colors hover:border-[var(--wa-gold-deep)]"
+                >
+                  <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-xl">
+                    <Image
+                      src="/images/discovery-box.jpg"
+                      alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml"
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[var(--color-text)]">
+                      Discovery Box — 5 × 30 ml
+                    </span>
+                    <span className="mt-0.5 block text-[0.8rem] leading-snug text-[var(--color-text-muted)]">
+                      Composez votre coffret de cinq parfums au choix.
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-base font-bold text-[var(--color-text)]">199 DH</span>
+                </Link>
+              </div>
+            )}
+
             {/* Footer — Subtotal & WhatsApp Checkout */}
             {items.length > 0 && (
               <div className="border-t border-[var(--color-border-subtle)] px-6 pt-4 pb-2 space-y-3">
@@ -195,7 +226,7 @@ export default function CartSlider() {
                 </div>
 
                 <p className="text-[11px] text-[var(--color-text-muted)]">
-                  Paiement à la livraison · Livraison partout au Maroc
+                  Livraison partout au Maroc, paiement à la livraison, confirmation WhatsApp
                 </p>
                 <button
                   onClick={() => {

@@ -94,7 +94,7 @@ export function ProductAccordions() {
             confirmées sur WhatsApp avant l&apos;expédition.
           </p>
           <p>
-            Retours acceptés sous <strong className="text-[var(--color-text)] font-medium">14 jours</strong> à compter de la réception, à condition que le produit soit dans son état d&apos;origine, non ouvert et scellé.
+            Pour toute demande de retour, contactez-nous sur WhatsApp : les conditions et modalités vous seront confirmées avant tout renvoi.
           </p>
         </div>
       </AccordionItem>

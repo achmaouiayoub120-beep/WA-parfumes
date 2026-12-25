@@ -7,9 +7,9 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: 'Collections',
     links: [
-      { label: 'Signature', href: '/#homme' },
-      { label: 'Élégance', href: '/#femme' },
-      { label: 'Unisexe', href: '/#unisexe' },
+      { label: 'Signature', href: '/collections/homme' },
+      { label: 'Élégance', href: '/collections/femme' },
+      { label: 'Unisexe', href: '/collections/unisexe' },
       { label: 'Discovery Box', href: '/pack-decouverte' },
     ],
   },

@@ -8,12 +8,15 @@ import ProductCard from '@/components/ui/ProductCard';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 /**
- * « Best-Sellers » : produits marqués isBestseller dans le catalogue
- * existant (aucun chiffre de vente inventé ni affiché).
+ * « Notre Sélection » : 6 parfums (2 par collection) parmi ceux marqués
+ * isBestseller dans le catalogue. Aucun chiffre de vente n'est affiché
+ * ni revendiqué : ce n'est pas un classement de ventes.
  */
 export default function BestSellers() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const products = ALL_PRODUCTS.filter((p) => p.isBestseller);
+  const products = (['homme', 'femme', 'unisexe'] as const).flatMap((collection) =>
+    ALL_PRODUCTS.filter((p) => p.collection === collection && p.isBestseller).slice(0, 2),
+  );
 
   const scrollBy = (direction: 1 | -1) => {
     const track = trackRef.current;
@@ -26,13 +29,13 @@ export default function BestSellers() {
       <RevealOnScroll>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="wa-h2">Nos Best-Sellers</h2>
-            <p className="wa-lead mt-2">Les fragrances les plus appréciées.</p>
+            <h2 className="wa-h2">Notre Sélection</h2>
+            <p className="wa-lead mt-2">Six fragrances des trois collections, dès 50 DH les 30 ml.</p>
             <Link
               href="/#collections"
               className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--wa-ink)] underline-offset-4 hover:underline"
             >
-              Voir plus <ArrowRight size={16} aria-hidden="true" />
+              Voir les collections <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="flex gap-2">
@@ -60,7 +63,7 @@ export default function BestSellers() {
         <div
           ref={trackRef}
           className="wa-no-scrollbar -mx-[clamp(1.25rem,4vw,3.5rem)] mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-4 pt-2"
-          aria-label="Carrousel des best-sellers"
+          aria-label="Carrousel de notre sélection"
         >
           {products.map((product) => (
             <div key={product.slug} className="w-[76vw] max-w-[300px] shrink-0 snap-start sm:w-[300px]">

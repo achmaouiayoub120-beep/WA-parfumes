@@ -5,7 +5,7 @@ import { SITE_URL, WHATSAPP_NUMBER } from '@/lib/constants';
 export const metadata: Metadata = {
   title: 'Conditions générales de vente',
   description:
-    'Conditions de vente WA PERFUMES : prix en dirhams, commande via WhatsApp, paiement à la livraison, livraison au Maroc et retours sous 14 jours.',
+    'Conditions de vente WA PERFUMES : prix en dirhams, commande via WhatsApp, paiement à la livraison, livraison au Maroc, confirmation WhatsApp.',
   alternates: { canonical: `${SITE_URL}/cgv` },
 };
 
@@ -36,13 +36,13 @@ export default function CgvPage() {
         {
           title: 'Livraison',
           paragraphs: [
-            'Nous livrons partout au Maroc. Les modalités pratiques de livraison de votre commande vous sont confirmées sur WhatsApp avant l’expédition.',
+            'Nous livrons partout au Maroc, avec paiement à la livraison. Les modalités pratiques de livraison (délai et frais éventuels) vous sont confirmées sur WhatsApp avant l’expédition et avant tout engagement de votre part.',
           ],
         },
         {
           title: 'Retours',
           paragraphs: [
-            "Les retours sont acceptés sous 14 jours à compter de la réception, à condition que le produit soit dans son état d'origine, non ouvert et scellé.",
+            "Pour toute demande de retour, contactez-nous sur WhatsApp : les conditions et modalités vous seront confirmées avant tout renvoi.",
             `Pour toute demande de retour, contactez-nous sur WhatsApp au +${WHATSAPP_NUMBER} en indiquant votre numéro de commande.`,
           ],
         },

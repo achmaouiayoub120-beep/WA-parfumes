@@ -10,7 +10,7 @@ export default function FinderBanner() {
         <div className="wa-glass relative overflow-hidden rounded-[1.8rem]">
           <div className="grid md:grid-cols-2">
             <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-              <p className="wa-eyebrow">Finder WA</p>
+              <p className="wa-eyebrow">Finder WA PERFUMES</p>
               <h2 className="wa-h2 mt-3">Trouver votre parfum</h2>
               <p className="wa-lead mt-3 max-w-[420px]">
                 Répondez à quelques questions et découvrez votre fragrance idéale.

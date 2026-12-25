@@ -42,10 +42,10 @@ export default function HeroVideo() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[80%_center] sm:object-[68%_center]"
+            className="wa-hero-media object-cover sm:object-[68%_center]"
           />
           <video
-            className="wa-hero-video absolute inset-0 h-full w-full object-cover object-[80%_center] sm:object-[68%_center]"
+            className="wa-hero-video wa-hero-media absolute inset-0 h-full w-full object-cover sm:object-[68%_center]"
             autoPlay
             muted
             loop
@@ -74,7 +74,7 @@ export default function HeroVideo() {
       <div className="wa-hero-shell wa-container flex min-h-[100svh] flex-col justify-start pb-10 pt-24 sm:justify-center sm:pb-24 sm:pt-36">
         <div className="wa-hero-copy flex min-h-[calc(100svh-8.5rem)] w-full max-w-[620px] flex-col sm:block sm:min-h-0">
           <p className="wa-eyebrow flex items-center gap-4">
-            Maison WA
+            WA PERFUMES
             <span aria-hidden="true" className="h-px w-14 bg-[var(--wa-gold)]" />
           </p>
           <h1 className="wa-serif mt-4 text-[2.7rem] font-medium leading-[1.02] text-[var(--wa-ink)] sm:mt-5 sm:text-[clamp(2.9rem,8.5vw,5.6rem)]">

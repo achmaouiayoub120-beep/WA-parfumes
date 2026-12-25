@@ -81,13 +81,13 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6rem] uppercase tracking-[0.25em]">
+        <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] uppercase tracking-[0.2em]">
           <Link href="/" className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors">
             Accueil
           </Link>
           <span className="text-[var(--color-text-subtle)] opacity-40">/</span>
           <Link
-            href={`/#${product.collection === 'homme' ? 'homme' : product.collection === 'unisexe' ? 'unisexe' : 'femme'}`}
+            href={`/collections/${product.collection}`}
             className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors"
           >
             {product.collection === 'homme' ? 'WA Signature' : product.collection === 'unisexe' ? 'WA Unisexe' : 'WA Élégance'}
@@ -118,11 +118,11 @@ export default function ProductShowroom({ product }: { product: Product }) {
             {/* Collection badge */}
             <div className="absolute top-5 left-5">
               <span
-                className="text-[0.5rem] uppercase tracking-[0.3em] px-3 py-1.5 backdrop-blur-md"
+                className="px-3 py-1.5 text-[0.7rem] uppercase tracking-[0.22em] backdrop-blur-md"
                 style={{
-                  color: accent,
-                  background: `color-mix(in srgb, ${accent} 8%, transparent)`,
-                  border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
+                  color: '#fbf4e7',
+                  background: 'rgba(23, 15, 9, 0.55)',
+                  border: '1px solid rgba(251, 244, 231, 0.35)',
                 }}
               >
                 {product.collection === 'homme' ? 'WA Signature' : product.collection === 'unisexe' ? 'WA Unisexe' : 'WA Élégance'}
@@ -131,11 +131,11 @@ export default function ProductShowroom({ product }: { product: Product }) {
           </div>
 
           {/* ────────────── RIGHT — SCROLLABLE CONTENT ────────────── */}
-          <div ref={infoRef} className="flex flex-col pt-32 lg:pt-40 px-6 md:px-12 lg:px-16 pb-20 gap-10">
+          <div ref={infoRef} className="flex min-w-0 flex-col gap-10 pb-28 pt-8 lg:pb-20 lg:pt-2">
 
             <div className="flex flex-col gap-4">
               {/* ── Number ── */}
-              <p className="reveal-item text-[0.55rem] uppercase tracking-[0.4em]" style={{ color: accent }}>
+              <p className="reveal-item text-[0.72rem] uppercase tracking-[0.3em]" style={{ color: accent }}>
                 Parfum N°{product.number}
               </p>
 
@@ -148,7 +148,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
               <p className="reveal-item text-sm text-[var(--color-text-subtle)] italic">
                 Profil olfactif inspiré de {product.inspiredBy}
               </p>
-              <p className="reveal-item max-w-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-card)] px-4 py-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
+              <p className="reveal-item max-w-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-card)] px-4 py-3 text-[13px] leading-relaxed text-[var(--color-text-muted)]">
                 Création WA PERFUMES inspirée de ce profil olfactif, sans
                 affiliation avec la marque citée. Il ne s&apos;agit pas du
                 produit original de cette marque.
@@ -161,7 +161,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
               {/* ── Price & Volume Selector ── */}
               <div className="reveal-item mt-6 space-y-4">
-                <p className="text-[0.55rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)]">
+                <p className="text-[0.72rem] uppercase tracking-[0.25em] text-[var(--color-text-subtle)]">
                   Sélectionnez la contenance
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -177,7 +177,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
                             : 'border-[var(--color-border)] hover:border-[var(--color-accent-border-hover)]'
                         }`}
                       >
-                        <span className={`text-[0.65rem] uppercase tracking-[0.2em] ${isSelected ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'}`}>
+                        <span className={`text-[0.78rem] font-semibold uppercase tracking-[0.14em] ${isSelected ? 'text-[var(--color-accent)]' : 'text-[var(--color-text)]'}`}>
                           {vol.size}
                         </span>
                         <span className="text-[var(--color-text-subtle)] opacity-40">|</span>
@@ -195,13 +195,13 @@ export default function ProductShowroom({ product }: { product: Product }) {
             <div className="reveal-item mt-2 flex flex-col sm:flex-row gap-3">
               <button
                 onClick={handleAddToCart}
-                className="flex-1 px-8 bg-[#1A1A1A] text-white py-5 uppercase tracking-widest text-[0.7rem] font-medium transition-all duration-500 hover:bg-[#0A0A0A] border border-[#333]"
+                className="min-h-[52px] flex-1 border border-[#333] bg-[#1A1A1A] px-8 py-5 text-[0.78rem] font-medium uppercase tracking-widest text-white transition-all duration-500 hover:bg-[#0A0A0A]"
               >
                 Ajouter au Panier — {currentVolume.price} DH
               </button>
               <button
                 onClick={() => setIsOrderFormOpen(true)}
-                className="flex-1 px-8 bg-[var(--color-gold)] text-black py-5 uppercase tracking-widest text-[0.7rem] font-bold transition-all duration-500 hover:opacity-90"
+                className="min-h-[52px] flex-1 bg-[var(--color-gold)] px-8 py-5 text-[0.78rem] font-bold uppercase tracking-widest text-black transition-all duration-500 hover:opacity-90"
               >
                 Commander via WhatsApp
               </button>
@@ -212,7 +212,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
             {/* ── OLFACTORY TIMELINE ── */}
             <div className="reveal-item">
-              <h3 className="text-[0.55rem] uppercase tracking-[0.4em] text-[var(--color-text-subtle)] mb-4">
+              <h3 className="mb-4 text-[0.72rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)]">
                 Architecture du Parfum
               </h3>
               <EditorialOlfactory
@@ -227,7 +227,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
             {/* ── INTENSITY GAUGES ── */}
             <div className="reveal-item">
-              <h3 className="text-[0.55rem] uppercase tracking-[0.4em] text-[var(--color-text-subtle)] mb-6">
+              <h3 className="mb-6 text-[0.72rem] uppercase tracking-[0.3em] text-[var(--color-text-subtle)]">
                 Caractère
               </h3>
               <ProductMetrics
@@ -240,19 +240,19 @@ export default function ProductShowroom({ product }: { product: Product }) {
             {/* ── Product Details Grid ── */}
             <div className="reveal-item grid grid-cols-2 gap-x-8 gap-y-5 max-w-sm">
               <div>
-                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Famille</span>
+                <span className="mb-1 block text-[0.7rem] uppercase tracking-[0.22em] text-[var(--color-text-subtle)]">Famille</span>
                 <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.family || familyFr(product.fragranceFamily)}</span>
               </div>
               <div>
-                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Ambiance</span>
+                <span className="mb-1 block text-[0.7rem] uppercase tracking-[0.22em] text-[var(--color-text-subtle)]">Ambiance</span>
                 <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.style || moodFr(product.mood)}</span>
               </div>
               <div>
-                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Saisons</span>
+                <span className="mb-1 block text-[0.7rem] uppercase tracking-[0.22em] text-[var(--color-text-subtle)]">Saisons</span>
                 <span className="text-sm text-[var(--color-text)] capitalize">{product.seasons?.map(seasonFr).join(', ')}</span>
               </div>
               <div>
-                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Occasions</span>
+                <span className="mb-1 block text-[0.7rem] uppercase tracking-[0.22em] text-[var(--color-text-subtle)]">Occasions</span>
                 <span className="text-sm text-[var(--color-text)] capitalize">{product.occasions?.slice(0, 2).map(occasionFr).join(', ')}</span>
               </div>
             </div>
@@ -271,6 +271,27 @@ export default function ProductShowroom({ product }: { product: Product }) {
             </div>
 
           </div>
+        </div>
+      </div>
+      {/* CTA sticky mobile : prix + ajout toujours accessibles au pouce */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(168,124,52,0.3)] bg-[rgba(251,244,231,0.94)] backdrop-blur-xl lg:hidden"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        <div className="flex items-center gap-3 px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-[var(--wa-ink)]">{product.name}</p>
+            <p className="text-[0.78rem] text-[var(--color-text-muted)]">
+              {currentVolume.size} · {currentVolume.price} DH
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="min-h-[52px] shrink-0 rounded-full bg-[var(--wa-ink)] px-6 text-sm font-semibold text-[#fbf4e7] shadow-[0_14px_28px_-12px_rgba(23,19,16,0.6)] transition-transform active:scale-95"
+          >
+            Ajouter au panier
+          </button>
         </div>
       </div>
           <SmartOrderForm

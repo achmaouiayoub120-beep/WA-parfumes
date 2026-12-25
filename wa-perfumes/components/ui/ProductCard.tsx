@@ -53,7 +53,7 @@ export default function ProductCard({ product }: { product: Product }) {
             {notes.map((note) => (
               <span
                 key={note}
-                className="rounded-full bg-[rgba(255,253,248,0.88)] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[#57493a] backdrop-blur"
+                className="rounded-full bg-[rgba(255,253,248,0.88)] px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#57493a] backdrop-blur"
               >
                 {note}
               </span>
@@ -74,10 +74,10 @@ export default function ProductCard({ product }: { product: Product }) {
             <p className="mt-0.5 truncate text-[0.74rem] italic text-[#8a6d3b]">Inspiré de {product.inspiredBy}</p>
           )}
           <p className="mt-1.5 text-[0.95rem] font-bold text-[var(--wa-ink)]">
-            dès {firstVolume.price} DH
-            <span className="ml-1.5 text-[0.72rem] font-medium text-[var(--color-text-muted)]">
-              {product.volumes.map((v) => v.size).join(' / ')}
-            </span>
+            dès {firstVolume.price} DH · {firstVolume.size}
+          </p>
+          <p className="mt-0.5 text-[0.72rem] font-medium text-[var(--color-text-muted)]">
+            {product.volumes.map((v) => `${v.size} — ${v.price} DH`).join(' · ')}
           </p>
         </div>
         <button

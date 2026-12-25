@@ -37,8 +37,7 @@ export default function PackDecouvertePage() {
             5 × 30ml — 199 DH
           </div>
           <p className="mt-6 text-sm text-[var(--color-text-muted)]">
-            Paiement à la livraison · Livraison partout au Maroc · Retours sous
-            14 jours (produit non ouvert et scellé)
+            Livraison partout au Maroc, paiement à la livraison, confirmation WhatsApp
           </p>
           <div className="relative mx-auto mt-10 aspect-[16/9] w-full max-w-2xl overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
             <Image

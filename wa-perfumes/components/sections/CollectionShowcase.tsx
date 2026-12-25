@@ -10,7 +10,7 @@ const COLLECTIONS = [
     detail: '13 parfums pour homme · dès 50 DH',
     image: '/images/collection-signature.jpg',
     imageAlt: 'Flacon WA Signature dans une lumière dorée et minérale',
-    href: '/#homme',
+    href: '/collections/homme',
   },
   {
     name: 'Élégance',
@@ -18,7 +18,7 @@ const COLLECTIONS = [
     detail: '9 parfums pour femme · dès 50 DH',
     image: '/images/collection-elegance.jpg',
     imageAlt: 'Flacon WA Élégance entouré de fleurs roses',
-    href: '/#femme',
+    href: '/collections/femme',
   },
   {
     name: 'Unisexe',
@@ -26,7 +26,7 @@ const COLLECTIONS = [
     detail: '7 parfums unisexes · dès 50 DH',
     image: '/images/collection-unisexe.jpg',
     imageAlt: 'Flacon WA Unisexe dans une lumière claire et dorée',
-    href: '/#unisexe',
+    href: '/collections/unisexe',
   },
 ];
 
@@ -40,7 +40,7 @@ export default function CollectionShowcase() {
             <p className="wa-lead mt-2">Trois univers. Une seule signature.</p>
           </div>
           <Link
-            href="/#homme"
+            href="/#collections"
             className="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[var(--wa-ink)] underline-offset-4 hover:underline"
           >
             Voir toutes les collections <ArrowRight size={16} aria-hidden="true" />

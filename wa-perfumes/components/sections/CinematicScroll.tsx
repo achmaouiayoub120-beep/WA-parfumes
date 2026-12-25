@@ -100,7 +100,7 @@ export default function CinematicScroll() {
             <div className="wa-cine-ring" aria-hidden="true" />
             <div className="wa-cine-bottle">
               <Image
-                src="/images/products/ambre-intense.jpg"
+                src="/images/products/ambre-intense.webp"
                 alt="Flacon WA PERFUMES en verre clair, logo doré imprimé sur le verre, ingrédients autour"
                 fill
                 sizes="(max-width: 640px) 62vw, 340px"

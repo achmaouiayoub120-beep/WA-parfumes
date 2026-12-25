@@ -22,7 +22,7 @@ const FAQ = [
   {
     question: 'Puis-je retourner un produit ?',
     answer:
-      "Les retours sont acceptés sous 14 jours à compter de la réception, à condition que le produit soit dans son état d'origine, non ouvert et scellé.",
+      "Pour toute demande de retour, contactez-nous sur WhatsApp : les conditions et modalités vous seront confirmées avant tout renvoi.",
   },
 ];
 
