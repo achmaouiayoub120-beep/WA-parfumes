@@ -45,10 +45,27 @@ export default function Navigation() {
   const favoritesRef = useAccessibleDialog<HTMLDivElement>(favoritesOpen, () => setFavoritesOpen(false));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+    let last = false;
+    raf = requestAnimationFrame(() => {
+      last = window.scrollY > 24;
+      setScrolled(last);
+    });
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const next = window.scrollY > 24;
+        if (next !== last) {
+          last = next;
+          setScrolled(next);
+        }
+      });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   const results = useMemo(() => {

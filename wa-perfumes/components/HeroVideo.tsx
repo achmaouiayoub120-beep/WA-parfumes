@@ -12,9 +12,13 @@ import { ArrowRight, Sparkles } from 'lucide-react';
  */
 export default function HeroVideo() {
   const imgWrapRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Parallaxe légère (desktop pointeur fin uniquement : sur tactile elle
+  // coûtait des repaints plein écran pendant le scroll).
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -32,6 +36,44 @@ export default function HeroVideo() {
     };
   }, []);
 
+  // Vidéo chargée après le premier rendu (idle) : le poster identique
+  // s'affiche immédiatement, la vidéo prend le relais sans bloquer le
+  // chargement initial. Version mobile allégée sur petit écran.
+  // Pause hors écran pour garder le scroll fluide.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cancelled = false;
+    const start = () => {
+      if (cancelled || video.src) return;
+      video.src = window.matchMedia('(max-width: 639px)').matches
+        ? '/videos/hero-model-v2-mobile.mp4'
+        : '/videos/hero-model-v2.mp4';
+      video.play().catch(() => {});
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+    let idleId = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (w.requestIdleCallback) idleId = w.requestIdleCallback(start, { timeout: 1800 });
+    else timer = setTimeout(start, 700);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!video.src) return;
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(video);
+    return () => {
+      cancelled = true;
+      if (idleId) window.cancelIdleCallback?.(idleId);
+      if (timer) clearTimeout(timer);
+      io.disconnect();
+    };
+  }, []);
+
   return (
     <section aria-label="WA PERFUMES — Le parfum devient une signature" className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -45,18 +87,14 @@ export default function HeroVideo() {
             className="wa-hero-media object-cover sm:object-[58%_center]"
           />
           <video
+            ref={videoRef}
             className="wa-hero-video wa-hero-media absolute inset-0 h-full w-full object-cover sm:object-[58%_center]"
-            autoPlay
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/images/hero-model-poster-v2.jpg"
+            preload="none"
             aria-hidden="true"
-          >
-            <source src="/videos/hero-model-v2.mp4" type="video/mp4" />
-            <source src="/videos/hero-model-v2.webm" type="video/webm" />
-          </video>
+          />
         </div>
         {/* Mobile : voile localisé sous le texte du haut seulement, fondu à 46 %
             pour laisser le flacon et l'anneau orbital saturés et nets.

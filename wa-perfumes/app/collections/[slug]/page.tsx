@@ -126,7 +126,7 @@ export default async function CollectionPage({
               alt={collection.imageAlt}
               fill
               priority
-              sizes="100vw"
+              sizes="(max-width: 768px) 92vw, 1200px"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[rgba(23,15,9,0.78)] via-[rgba(23,15,9,0.38)] to-transparent" />

@@ -7,14 +7,13 @@ import LenisProvider from "@/providers/LenisProvider";
 import ThemeProvider from "@/providers/ThemeProvider";
 // UI Components — client components imported directly
 import Navigation from "@/components/ui/Navigation";
-import CartSlider from "@/components/ui/CartSlider";
-import WhatsAppDrawer from "@/components/ui/WhatsAppDrawer";
+import DeferredDrawers from "@/components/ui/DeferredDrawers";
 import PageTransition from "@/components/animations/PageTransition";
 import { SITE_URL, SITE_NAME, OG_IMAGE, WHATSAPP_DISPLAY, INSTAGRAM_URL } from "@/lib/constants";
 
 const cormorant = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
@@ -22,7 +21,7 @@ const cormorant = Playfair_Display({
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "variable",
   variable: "--font-inter",
   display: "swap",
 });
@@ -174,8 +173,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LenisProvider>
             <Navigation />
-            <CartSlider />
-            <WhatsAppDrawer />
+            <DeferredDrawers />
             <main>
               <PageTransition>{children}</PageTransition>
             </main>

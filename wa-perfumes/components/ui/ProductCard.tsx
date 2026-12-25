@@ -38,7 +38,7 @@ export default function ProductCard({ product }: { product: Product }) {
             src={product.image}
             alt={product.imageAlt || `Flacon ${product.name}, parfum WA PERFUMES`}
             fill
-            sizes="(max-width: 640px) 78vw, (max-width: 1024px) 40vw, 300px"
+            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 31vw, 300px"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
           />
         </Link>
