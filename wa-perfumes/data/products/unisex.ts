@@ -2,17 +2,18 @@
 // WA PERFUMES — Unisex Collection (WA Unisexe)
 // ============================================================================
 // 7 luxury gender-fluid fragrances that transcend boundaries.
-// IMPORTANT: WA Perfumes sells fragrances INSPIRED BY these iconic scents.
+// IMPORTANT: WA PERFUMES sells fragrances INSPIRED BY these iconic scents.
 // These are NOT original branded products.
 // ============================================================================
 
 import type { Product } from './men';
 import { PYRAMIDS, FLAT_NOTES } from './pyramids';
+import { slugifyProductName, productImagePath, productImageAlt } from '@/lib/product-identity';
 
 const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   {
     id: 'wa-uni-01',
-    slug: 'wa-unisexe-01',
+    slug: 'santal-sacre',
     name: 'WA Santal Sacré',
     number: '01',
     collection: 'unisexe',
@@ -24,7 +25,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-01.jpg',
+    image: '/images/products/santal-sacre.jpg',
     topNotes: ['cardamom', 'bergamot', 'violet'],
     heartNotes: ['sandalwood', 'leather', 'iris'],
     baseNotes: ['cedar', 'amber', 'musk'],
@@ -40,7 +41,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-02',
-    slug: 'wa-unisexe-02',
+    slug: 'rose-oud',
     name: 'WA Rose Oud',
     number: '02',
     collection: 'unisexe',
@@ -52,7 +53,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-02.jpg',
+    image: '/images/products/rose-oud.jpg',
     topNotes: ['rose', 'saffron', 'bergamot'],
     heartNotes: ['oud', 'jasmine', 'violet'],
     baseNotes: ['vanilla', 'benzoin', 'musk'],
@@ -67,7 +68,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-03',
-    slug: 'wa-unisexe-03',
+    slug: 'neroli-blanc',
     name: 'WA Néroli Blanc',
     number: '03',
     collection: 'unisexe',
@@ -79,7 +80,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-03.jpg',
+    image: '/images/products/neroli-blanc.jpg',
     topNotes: ['neroli', 'lemon', 'bergamot'],
     heartNotes: ['orange-blossom', 'jasmine', 'rosemary'],
     baseNotes: ['musk', 'amber', 'cedar'],
@@ -95,7 +96,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-04',
-    slug: 'wa-unisexe-04',
+    slug: 'tabac-vanille',
     name: 'WA Tabac Vanillé',
     number: '04',
     collection: 'unisexe',
@@ -107,7 +108,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-04.jpg',
+    image: '/images/products/tabac-vanille.jpg',
     topNotes: ['tobacco', 'spices', 'ginger'],
     heartNotes: ['vanilla', 'cacao', 'tonka'],
     baseNotes: ['dried-fruits', 'benzoin', 'wood'],
@@ -123,7 +124,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-05',
-    slug: 'wa-unisexe-05',
+    slug: 'ambre-nuit',
     name: 'WA Ambre Nuit',
     number: '05',
     collection: 'unisexe',
@@ -135,7 +136,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-05.jpg',
+    image: '/images/products/ambre-nuit.jpg',
     topNotes: ['bergamot', 'pink-pepper', 'citron'],
     heartNotes: ['rose', 'amber', 'guaiac-wood'],
     baseNotes: ['cedar', 'musk', 'labdanum'],
@@ -150,7 +151,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-06',
-    slug: 'wa-unisexe-06',
+    slug: 'vetiver-eternel',
     name: 'WA Vétiver Éternel',
     number: '06',
     collection: 'unisexe',
@@ -162,7 +163,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-06.jpg',
+    image: '/images/products/vetiver-eternel.jpg',
     topNotes: ['grapefruit', 'pepper', 'flint'],
     heartNotes: ['vetiver', 'geranium', 'patchouli'],
     baseNotes: ['cedar', 'benzoin', 'musk'],
@@ -177,7 +178,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-uni-07',
-    slug: 'wa-unisexe-07',
+    slug: 'musc-absolu',
     name: 'WA Musc Absolu',
     number: '07',
     collection: 'unisexe',
@@ -189,7 +190,7 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-07.jpg',
+    image: '/images/products/musc-absolu.jpg',
     topNotes: ['aldehydes', 'pink-pepper'],
     heartNotes: ['ambroxan', 'iso-e-super'],
     baseNotes: ['musk', 'cedarwood', 'cashmeran'],
@@ -207,6 +208,9 @@ const RAW_UNISEX_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
 
 export const UNISEX_PRODUCTS: Product[] = RAW_UNISEX_PRODUCTS.map((product) => ({
   ...product,
+  slug: slugifyProductName(product.name),
+  image: productImagePath(product.name),
+  imageAlt: productImageAlt(product.name, product.collection),
   pyramid: PYRAMIDS[product.id],
   mainNotes: FLAT_NOTES[product.id],
 }));

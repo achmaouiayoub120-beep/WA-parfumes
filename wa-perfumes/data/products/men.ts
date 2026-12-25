@@ -2,13 +2,14 @@
 // WA PERFUMES — Men's Collection (WA Signature)
 // ============================================================================
 // 13 luxury fragrances inspired by iconic masculine scents.
-// IMPORTANT: WA Perfumes sells fragrances INSPIRED BY these iconic scents.
+// IMPORTANT: WA PERFUMES sells fragrances INSPIRED BY these iconic scents.
 // These are NOT original branded products.
 // ============================================================================
 
 import type { Longevity, Projection } from './categories';
 import type { Pyramid } from './pyramids';
 import { PYRAMIDS, FLAT_NOTES } from './pyramids';
+import { slugifyProductName, productImagePath, productImageAlt } from '@/lib/product-identity';
 
 export interface Product {
   id: string;
@@ -46,7 +47,7 @@ export interface Product {
 const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   {
     id: 'wa-sig-01',
-    slug: 'wa-signature-01',
+    slug: 'ambre-intense',
     name: 'WA Ambre Intense',
     number: '01',
     collection: 'homme',
@@ -58,7 +59,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-01.jpg',
+    image: '/images/products/ambre-intense.jpg',
     topNotes: ['pepper', 'mint', 'mandarin'],
     heartNotes: ['lavender', 'cinnamon', 'praline'],
     baseNotes: ['vanilla', 'amber', 'cashmeran'],
@@ -74,7 +75,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-02',
-    slug: 'wa-signature-02',
+    slug: 'elixir-lavande',
     name: 'WA Élixir Lavande',
     number: '02',
     collection: 'homme',
@@ -86,7 +87,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-02.jpg',
+    image: '/images/products/elixir-lavande.jpg',
     topNotes: ['lavender', 'mint'],
     heartNotes: ['honey', 'tonka', 'rose'],
     baseNotes: ['vanilla', 'amber', 'benzoin'],
@@ -102,7 +103,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-03',
-    slug: 'wa-signature-03',
+    slug: 'epice-noire',
     name: 'WA Épice Noire',
     number: '03',
     collection: 'homme',
@@ -114,7 +115,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-03.jpg',
+    image: '/images/products/epice-noire.jpg',
     topNotes: ['pepper', 'ginger', 'bergamot'],
     heartNotes: ['cinnamon', 'saffron', 'cardamom'],
     baseNotes: ['leather', 'oud', 'vanilla'],
@@ -130,7 +131,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-04',
-    slug: 'wa-signature-04',
+    slug: 'jardin-tropique',
     name: 'WA Jardin Tropique',
     number: '04',
     collection: 'homme',
@@ -142,7 +143,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-04.jpg',
+    image: '/images/products/jardin-tropique.jpg',
     topNotes: ['bergamot', 'coconut', 'green-apple'],
     heartNotes: ['ylang-ylang', 'fig-leaf', 'cardamom'],
     baseNotes: ['sandalwood', 'ambergris', 'musk'],
@@ -158,7 +159,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-05',
-    slug: 'wa-signature-05',
+    slug: 'nuit-cedre',
     name: 'WA Nuit Cèdre',
     number: '05',
     collection: 'homme',
@@ -170,7 +171,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-05.jpg',
+    image: '/images/products/nuit-cedre.jpg',
     topNotes: ['cardamom', 'bergamot', 'lavender'],
     heartNotes: ['cedar', 'iris', 'rose'],
     baseNotes: ['incense', 'vetiver', 'cashmeran'],
@@ -185,7 +186,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-06',
-    slug: 'wa-signature-06',
+    slug: 'cristal-ambre',
     name: 'WA Cristal Ambré',
     number: '06',
     collection: 'homme',
@@ -197,7 +198,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-06.jpg',
+    image: '/images/products/cristal-ambre.jpg',
     topNotes: ['saffron', 'bergamot'],
     heartNotes: ['jasmine', 'amber', 'cedar'],
     baseNotes: ['musk', 'sandalwood', 'benzoin'],
@@ -213,7 +214,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-07',
-    slug: 'wa-signature-07',
+    slug: 'iris-noir',
     name: 'WA Iris Noir',
     number: '07',
     collection: 'homme',
@@ -225,7 +226,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-07.jpg',
+    image: '/images/products/iris-noir.jpg',
     topNotes: ['lavender', 'pear', 'bergamot'],
     heartNotes: ['iris', 'rose', 'cinnamon'],
     baseNotes: ['vetiver', 'cedar', 'musk'],
@@ -240,7 +241,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-08',
-    slug: 'wa-signature-08',
+    slug: 'caramel-absolu',
     name: 'WA Caramel Absolu',
     number: '08',
     collection: 'homme',
@@ -252,7 +253,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-08.jpg',
+    image: '/images/products/caramel-absolu.jpg',
     topNotes: ['cardamom', 'ginger', 'lemon'],
     heartNotes: ['caramel', 'cinnamon', 'lavender'],
     baseNotes: ['amber', 'tonka', 'vanilla'],
@@ -268,7 +269,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-09',
-    slug: 'wa-signature-09',
+    slug: 'azur-mediterranee',
     name: 'WA Azur Méditerranée',
     number: '09',
     collection: 'homme',
@@ -280,7 +281,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-09.jpg',
+    image: '/images/products/azur-mediterranee.jpg',
     topNotes: ['grapefruit', 'mandarin', 'mint'],
     heartNotes: ['marine', 'rosemary', 'pepper'],
     baseNotes: ['musk', 'sandalwood', 'amber'],
@@ -295,7 +296,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-10',
-    slug: 'wa-signature-10',
+    slug: 'miel-cuir',
     name: 'WA Miel Cuir',
     number: '10',
     collection: 'homme',
@@ -307,7 +308,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-10.jpg',
+    image: '/images/products/miel-cuir.jpg',
     topNotes: ['blood-orange', 'mandarin', 'pepper'],
     heartNotes: ['caramel', 'cinnamon', 'clove'],
     baseNotes: ['leather', 'tonka', 'vetiver'],
@@ -323,7 +324,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-11',
-    slug: 'wa-signature-11',
+    slug: 'or-liquide',
     name: 'WA Or Liquide',
     number: '11',
     collection: 'homme',
@@ -335,7 +336,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-11.jpg',
+    image: '/images/products/or-liquide.jpg',
     topNotes: ['mint', 'grapefruit', 'pepper'],
     heartNotes: ['honey', 'lavender', 'rose'],
     baseNotes: ['patchouli', 'vanilla', 'amber'],
@@ -350,7 +351,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-12',
-    slug: 'wa-signature-12',
+    slug: 'cedrat-boise',
     name: 'WA Cédrat Boisé',
     number: '12',
     collection: 'homme',
@@ -362,7 +363,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-12.jpg',
+    image: '/images/products/cedrat-boise.jpg',
     topNotes: ['bergamot', 'orange-blossom', 'cardamom'],
     heartNotes: ['jasmine', 'rose', 'iris'],
     baseNotes: ['oud', 'amber', 'sandalwood'],
@@ -377,7 +378,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-sig-13',
-    slug: 'wa-signature-13',
+    slug: 'bois-raffine',
     name: 'WA Bois Raffiné',
     number: '13',
     collection: 'homme',
@@ -389,7 +390,7 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/signature/wa-signature-13.jpg',
+    image: '/images/products/bois-raffine.jpg',
     topNotes: ['apple', 'cinnamon', 'cardamom'],
     heartNotes: ['cedar', 'patchouli', 'clove'],
     baseNotes: ['sandalwood', 'vetiver', 'vanilla'],
@@ -406,6 +407,9 @@ const RAW_MEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
 
 export const MEN_PRODUCTS: Product[] = RAW_MEN_PRODUCTS.map((product) => ({
   ...product,
+  slug: slugifyProductName(product.name),
+  image: productImagePath(product.name),
+  imageAlt: productImageAlt(product.name, product.collection),
   pyramid: PYRAMIDS[product.id],
   mainNotes: FLAT_NOTES[product.id],
 }));

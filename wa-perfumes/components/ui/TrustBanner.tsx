@@ -1,61 +1,74 @@
-'use client';
+import Link from 'next/link';
+import { WHATSAPP_NUMBER } from '@/lib/constants';
+
+/**
+ * Bandeau de confiance — uniquement des engagements déjà présents sur le
+ * site (fiche produit / accordéons) : livraison partout au Maroc,
+ * paiement à la livraison, conseils WhatsApp, retours sous 14 jours
+ * pour un produit non ouvert et scellé. Aucun délai ni gratuité de
+ * livraison n'est promis ici : les textes existants se contredisent
+ * (24/48h vs 2 à 4 jours ouvrés, offerte ou non) — à trancher par
+ * l'exploitant avant d'afficher une promesse chiffrée.
+ */
+const ITEMS = [
+  {
+    title: 'Livraison au Maroc',
+    desc: 'Partout au Royaume',
+    href: '/cgv',
+  },
+  {
+    title: 'Paiement à la livraison',
+    desc: 'Réglez en toute sérénité',
+    href: '/cgv',
+  },
+  {
+    title: 'Conseils WhatsApp',
+    desc: 'Assistance dédiée 7j/7',
+    href: `https://wa.me/${WHATSAPP_NUMBER}`,
+    external: true,
+  },
+  {
+    title: 'Retours sous 14 jours',
+    desc: 'Produit non ouvert et scellé',
+    href: '/cgv',
+  },
+];
 
 export default function TrustBanner() {
-  const items = [
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <rect x="1" y="3" width="15" height="13" />
-          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-          <circle cx="5.5" cy="18.5" r="2.5" />
-          <circle cx="18.5" cy="18.5" r="2.5" />
-        </svg>
-      ),
-      title: 'Livraison au Maroc',
-      desc: 'Partout au Royaume en 24h/48h',
-    },
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <rect x="2" y="5" width="20" height="14" rx="2" />
-          <line x1="2" y1="10" x2="22" y2="10" />
-        </svg>
-      ),
-      title: 'Paiement à la Livraison',
-      desc: 'Réglez en toute sérénité',
-    },
-    {
-      icon: (
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
-      ),
-      title: 'Conseils WhatsApp',
-      desc: 'Assistance dédiée 7j/7',
-    },
-  ];
-
   return (
-    <div className="md:hidden w-full border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-card)] py-4">
-      <div className="max-w-[1440px] mx-auto px-4">
-        <div className="flex flex-col gap-3 text-center">
-          {items.map((item, idx) => (
-            <div key={idx} className="flex items-center justify-center gap-3">
-              <span className="text-[var(--color-silver)] shrink-0 opacity-80">
-                {item.icon}
+    <section
+      aria-label="Livraison, paiement et retours"
+      className="w-full border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-card)]"
+    >
+      <ul className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-6 px-4 py-2 min-[480px]:grid-cols-2 md:grid-cols-4 md:px-10 md:py-4">
+        {ITEMS.map((item) => {
+          const content = (
+            <>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-text)]">
+                {item.title}
               </span>
-              <div className="text-left">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text)]">
-                  {item.title}
-                </p>
-                <p className="text-[11px] text-[var(--color-text-muted)]">
-                  {item.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+              <span className="block text-[11px] text-[var(--color-text-muted)]">
+                {item.desc}
+              </span>
+            </>
+          );
+          const className =
+            'flex min-h-[44px] flex-col items-center justify-center px-2 py-2 text-center transition-colors hover:text-[var(--color-accent)]';
+          return (
+            <li key={item.title}>
+              {item.external ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
+                  {content}
+                </a>
+              ) : (
+                <Link href={item.href} className={className}>
+                  {content}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

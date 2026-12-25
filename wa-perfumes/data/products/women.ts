@@ -1,18 +1,19 @@
 // ============================================================================
-// WA PERFUMES — Women's Collection (WA Elegance)
+// WA PERFUMES — Women's Collection (WA Élégance)
 // ============================================================================
 // 9 luxury fragrances inspired by iconic feminine scents.
-// IMPORTANT: WA Perfumes sells fragrances INSPIRED BY these iconic scents.
+// IMPORTANT: WA PERFUMES sells fragrances INSPIRED BY these iconic scents.
 // These are NOT original branded products.
 // ============================================================================
 
 import type { Product } from './men';
 import { PYRAMIDS, FLAT_NOTES } from './pyramids';
+import { slugifyProductName, productImagePath, productImageAlt } from '@/lib/product-identity';
 
 const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   {
     id: 'wa-ele-01',
-    slug: 'wa-elegance-01',
+    slug: 'baies-velours',
     name: 'WA Baies Velours',
     number: '01',
     collection: 'femme',
@@ -24,7 +25,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-01.jpg',
+    image: '/images/products/baies-velours.jpg',
     topNotes: ['blackcurrant', 'raspberry', 'lemon'],
     heartNotes: ['jasmine', 'rose', 'ylang-ylang'],
     baseNotes: ['amber', 'musk', 'vanilla'],
@@ -40,7 +41,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-02',
-    slug: 'wa-elegance-02',
+    slug: 'riviera-soleil',
     name: 'WA Riviera Soleil',
     number: '02',
     collection: 'femme',
@@ -52,7 +53,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-02.jpg',
+    image: '/images/products/riviera-soleil.jpg',
     topNotes: ['lemon', 'green-apple', 'mandarin'],
     heartNotes: ['jasmine', 'rose', 'peony'],
     baseNotes: ['cedar', 'musk', 'amber'],
@@ -67,7 +68,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-03',
-    slug: 'wa-elegance-03',
+    slug: 'vanille-doree',
     name: 'WA Vanille Dorée',
     number: '03',
     collection: 'femme',
@@ -79,7 +80,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-03.jpg',
+    image: '/images/products/vanille-doree.jpg',
     topNotes: ['vanilla', 'bergamot'],
     heartNotes: ['tonka', 'honey', 'jasmine'],
     baseNotes: ['musk', 'sandalwood', 'caramel'],
@@ -95,7 +96,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-04',
-    slug: 'wa-elegance-04',
+    slug: 'ecarlate-absolu',
     name: 'WA Écarlate Absolu',
     number: '04',
     collection: 'femme',
@@ -107,7 +108,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-04.jpg',
+    image: '/images/products/ecarlate-absolu.jpg',
     topNotes: ['ginger', 'saffron', 'bergamot'],
     heartNotes: ['tuberose', 'jasmine', 'iris'],
     baseNotes: ['vetiver', 'oud', 'amber'],
@@ -123,7 +124,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-05',
-    slug: 'wa-elegance-05',
+    slug: 'orange-royale',
     name: 'WA Orange Royale',
     number: '05',
     collection: 'femme',
@@ -135,7 +136,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-05.jpg',
+    image: '/images/products/orange-royale.jpg',
     topNotes: ['grapefruit', 'raspberry', 'lemon'],
     heartNotes: ['jasmine', 'rose', 'peony'],
     baseNotes: ['musk', 'sandalwood', 'cedar'],
@@ -150,7 +151,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-06',
-    slug: 'wa-elegance-06',
+    slug: 'musc-neroli',
     name: 'WA Musc Néroli',
     number: '06',
     collection: 'femme',
@@ -162,7 +163,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-06.jpg',
+    image: '/images/products/musc-neroli.jpg',
     topNotes: ['bergamot', 'mandarin', 'pear'],
     heartNotes: ['orange-blossom', 'jasmine', 'iris'],
     baseNotes: ['vanilla', 'amber', 'musk'],
@@ -178,7 +179,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-07',
-    slug: 'wa-elegance-07',
+    slug: 'lys-ambre',
     name: 'WA Lys Ambré',
     number: '07',
     collection: 'femme',
@@ -190,7 +191,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-07.jpg',
+    image: '/images/products/lys-ambre.jpg',
     topNotes: ['peach', 'lychee', 'bergamot'],
     heartNotes: ['jasmine', 'rose', 'plum'],
     baseNotes: ['vetiver', 'vanilla', 'amber'],
@@ -206,7 +207,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-08',
-    slug: 'wa-elegance-08',
+    slug: 'vanille-santal',
     name: 'WA Vanille Santal',
     number: '08',
     collection: 'femme',
@@ -218,7 +219,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-08.jpg',
+    image: '/images/products/vanille-santal.jpg',
     topNotes: ['coconut', 'bergamot', 'mandarin'],
     heartNotes: ['vanilla', 'ylang-ylang', 'jasmine'],
     baseNotes: ['sandalwood', 'musk', 'tonka'],
@@ -233,7 +234,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
   },
   {
     id: 'wa-ele-09',
-    slug: 'wa-elegance-09',
+    slug: 'chypre-ambre',
     name: 'WA Chypre Ambré',
     number: '09',
     collection: 'femme',
@@ -245,7 +246,7 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
     currency: 'DH',
     volume: '30ml',
     volumes: [{ size: '30ml', price: 50 }, { size: '50ml', price: 85 }, { size: '100ml', price: 130 }],
-    image: '/images/perfumes/elegance/wa-elegance-09.jpg',
+    image: '/images/products/chypre-ambre.jpg',
     topNotes: ['blood-orange', 'bergamot', 'grapefruit'],
     heartNotes: ['rose', 'jasmine', 'peach'],
     baseNotes: ['patchouli', 'vanilla', 'tonka'],
@@ -263,6 +264,9 @@ const RAW_WOMEN_PRODUCTS: Omit<Product, 'pyramid' | 'mainNotes'>[] = [
 
 export const WOMEN_PRODUCTS: Product[] = RAW_WOMEN_PRODUCTS.map((product) => ({
   ...product,
+  slug: slugifyProductName(product.name),
+  image: productImagePath(product.name),
+  imageAlt: productImageAlt(product.name, product.collection),
   description: PYRAMIDS[product.id]?.description || product.description,
   pyramid: PYRAMIDS[product.id],
   mainNotes: FLAT_NOTES[product.id],

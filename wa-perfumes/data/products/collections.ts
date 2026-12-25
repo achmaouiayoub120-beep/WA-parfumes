@@ -21,16 +21,16 @@ export interface Collection {
 export const COLLECTIONS: Collection[] = [
   {
     id: 'homme',
-    name: 'W&A Homme',
+    name: 'WA Signature',
     slug: 'homme',
-    tagline: 'Dark & Bold',
+    tagline: 'Sombre & Audacieux',
     taglineFr: 'Sombre & Audacieux',
     description:
-      'The W&A Homme collection embodies the essence of modern masculinity. Each fragrance is a bold statement — crafted with rare woods, intense spices, and smoky accords that command attention and leave an indelible mark.',
+      'La collection WA Signature incarne l\'essence de la masculinité moderne. Chaque fragrance est une déclaration audacieuse — composée de bois rares, d\'épices intenses et d\'accords fumés qui imposent le respect.',
     descriptionFr:
-      'La collection W&A Homme incarne l\'essence de la masculinité moderne. Chaque fragrance est une déclaration audacieuse — composée de bois rares, d\'épices intenses et d\'accords fumés qui imposent le respect.',
+      'La collection WA Signature incarne l\'essence de la masculinité moderne. Chaque fragrance est une déclaration audacieuse — composée de bois rares, d\'épices intenses et d\'accords fumés qui imposent le respect.',
     gender: 'homme',
-    bannerImage: '/images/collections/homme-banner.jpg',
+    bannerImage: '/images/collection-signature.jpg',
     accentColor: '#D4AF37',
     accentColorLight: '#F0D96B',
     productPrefix: 'WA Signature',
@@ -38,19 +38,19 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     id: 'femme',
-    name: 'W&A Femme',
+    name: 'WA Élégance',
     slug: 'femme',
-    tagline: 'Soft & Elegant',
+    tagline: 'Douce & Élégante',
     taglineFr: 'Douce & Élégante',
     description:
-      'The W&A Femme collection celebrates the art of feminine allure. From delicate florals to intoxicating gourmands, each creation is a whisper of sophistication — timeless, refined, and irresistibly captivating.',
+      'La collection WA Élégance célèbre l\'art de l\'allure féminine. Des floraux délicats aux gourmands enivrants, chaque création est un murmure de sophistication — intemporelle, raffinée et irrésistiblement captivante.',
     descriptionFr:
-      'La collection W&A Femme célèbre l\'art de l\'allure féminine. Des floraux délicats aux gourmands enivrants, chaque création est un murmure de sophistication — intemporelle, raffinée et irrésistiblement captivante.',
+      'La collection WA Élégance célèbre l\'art de l\'allure féminine. Des floraux délicats aux gourmands enivrants, chaque création est un murmure de sophistication — intemporelle, raffinée et irrésistiblement captivante.',
     gender: 'femme',
-    bannerImage: '/images/collections/femme-banner.jpg',
+    bannerImage: '/images/collection-elegance.jpg',
     accentColor: '#C97B84',
     accentColorLight: '#E8A5AE',
-    productPrefix: 'WA Elegance',
+    productPrefix: 'WA Élégance',
     productCount: 9,
   },
 ];

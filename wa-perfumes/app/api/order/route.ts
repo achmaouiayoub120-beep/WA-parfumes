@@ -61,6 +61,16 @@ function sanitizeText(str: unknown): string {
   return str.trim().replace(/[<>]/g, '');
 }
 
+/**
+ * Neutralise l'injection de formule Google Sheets : une cellule commençant
+ * par =, +, - ou @ (après espaces) est préfixée d'une apostrophe, ce qui la
+ * force en texte. Appliqué à toutes les valeurs texte envoyées au webhook.
+ */
+function sheetSafe(str: string): string {
+  const trimmed = str.replace(/^\s+/, '');
+  return /^[=+\-@]/.test(trimmed) ? `'${trimmed}` : str;
+}
+
 export async function POST(request: Request) {
   try {
     // 1. IP Rate Limiting
@@ -171,7 +181,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const quantity = Math.floor(item.quantity);
+      const quantity = item.quantity;
       if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
         return NextResponse.json(
           { success: false, error: 'Quantité non autorisée (entre 1 et 10 par article).' },
@@ -228,45 +238,88 @@ export async function POST(request: Request) {
       total: calculatedTotal,
     };
 
-    // 6. Enregistrement Google Sheets (si webhook configuré)
+    // 6. Enregistrement Google Sheets — obligatoire et vérifié.
+    // Sans webhook configuré ou si Sheets ne confirme pas (statut HTTP
+    // + champ success), la commande n'est PAS confirmée au client :
+    // mieux vaut une erreur honnête qu'une commande perdue en silence.
     const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL || process.env.GOOGLE_SHEET_WEBHOOK_URL;
-    let orderId = `WA-${Date.now().toString().slice(-5)}`;
 
-    if (webhookUrl) {
+    if (!webhookUrl) {
+      console.error('[Order] Webhook Google Sheets non configuré : commande non enregistrée.');
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "L'enregistrement des commandes est momentanément indisponible. Votre panier est conservé : réessayez dans quelques instants ou contactez-nous sur WhatsApp.",
+        },
+        { status: 503 }
+      );
+    }
+
+    let orderId: string;
+    try {
+      const sheetPayload = {
+        fullName: sheetSafe(name),
+        phone: sheetSafe(cleanPhone),
+        city: sheetSafe(city),
+        address: sheetSafe(address),
+        productName: sheetSafe(orderData.productName),
+        quantity: orderData.quantity,
+        unitPrice: sheetSafe(orderData.unitPrice),
+        total: orderData.total,
+        nomComplet: sheetSafe(name),
+        telephone: sheetSafe(cleanPhone),
+        ville: sheetSafe(city),
+        adresse: sheetSafe(address),
+      };
+
+      const gRes = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sheetPayload),
+        signal: AbortSignal.timeout(10000),
+      });
+
+      const text = await gRes.text();
+      let sheetResult: unknown = null;
       try {
-        const sheetPayload = {
-          fullName: name,
-          phone: cleanPhone,
-          city,
-          address,
-          productName: orderData.productName,
-          quantity: orderData.quantity,
-          unitPrice: orderData.unitPrice,
-          total: orderData.total,
-          nomComplet: name,
-          telephone: cleanPhone,
-          ville: city,
-          adresse: address,
-        };
-
-        const gRes = await fetch(webhookUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(sheetPayload),
-        });
-
-        const text = await gRes.text();
-        try {
-          const sheetResult = JSON.parse(text);
-          if (sheetResult && typeof sheetResult === 'object' && sheetResult.orderId) {
-            orderId = String(sheetResult.orderId);
-          }
-        } catch {
-          // Si le webhook renvoie un format non-JSON, on conserve l'orderId généré
-        }
+        sheetResult = JSON.parse(text);
       } catch {
-        // En cas d'indisponibilité du webhook, on ne bloque pas la commande client
+        sheetResult = null;
       }
+      const confirmed =
+        gRes.ok &&
+        sheetResult !== null &&
+        typeof sheetResult === 'object' &&
+        (sheetResult as { success?: unknown }).success === true;
+
+      if (!confirmed) {
+        console.error(`[Order] Webhook Sheets non confirmé (HTTP ${gRes.status}).`);
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              "Votre commande n'a pas pu être enregistrée. Votre panier est conservé : réessayez ou contactez-nous sur WhatsApp.",
+          },
+          { status: 502 }
+        );
+      }
+
+      const sheetOrderId = (sheetResult as { orderId?: unknown }).orderId;
+      orderId =
+        typeof sheetOrderId === 'string' && sheetOrderId.length > 0
+          ? sheetOrderId
+          : `WA-${Date.now().toString().slice(-5)}`;
+    } catch {
+      console.error('[Order] Webhook Sheets injoignable.');
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            "Votre commande n'a pas pu être enregistrée. Votre panier est conservé : réessayez ou contactez-nous sur WhatsApp.",
+        },
+        { status: 502 }
+      );
     }
 
     // Journalisation anonymisée sans données personnelles

@@ -1,0 +1,29 @@
+/**
+ * Identité publique d'un produit : slug canonique et visuel propres à WA PERFUMES.
+ * Slug = nom du produit en kebab-case, sans le préfixe « WA »
+ * (ex. « WA Ambre Intense » -> « ambre-intense »).
+ * Le coordinateur fournit les visuels dans public/images/products/<slug>.jpg.
+ */
+export function slugifyProductName(name: string): string {
+  return name
+    .replace(/^(?:WA|WA)\s+/i, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function productImagePath(name: string): string {
+  return `/images/products/${slugifyProductName(name)}.jpg`;
+}
+
+export function productImageAlt(name: string, collection: string): string {
+  const label =
+    collection === 'homme'
+      ? 'collection homme'
+      : collection === 'femme'
+        ? 'collection femme'
+        : 'collection unisexe';
+  return `Flacon ${name}, parfum WA PERFUMES ${label}`;
+}

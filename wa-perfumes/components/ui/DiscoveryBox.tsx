@@ -79,8 +79,8 @@ export default function DiscoveryBox({
                     className="relative w-full h-full"
                   >
                     <Image
-                      src={product.image || '/placeholder.png'}
-                      alt={product.name}
+                      src={product.image}
+                      alt={product.imageAlt || `Flacon ${product.name}, parfum WA PERFUMES`}
                       fill
                       className="object-cover"
                       sizes="60px"

@@ -12,6 +12,15 @@ import { ProductAccordions } from '@/components/ui/ProductAccordion';
 import LayeringSection from '@/components/ui/LayeringSection';
 import SmartOrderForm from '@/components/ui/SmartOrderForm';
 import type { Product } from '@/data/products/men';
+import { FRAGRANCE_FAMILIES, SEASONS, OCCASIONS, MOODS } from '@/data/products/categories';
+import Footer from '@/components/sections/Footer';
+
+const familyFr = (id: string) =>
+  FRAGRANCE_FAMILIES.find((f) => f.id === id)?.nameFr ?? id;
+const seasonFr = (id: string) => SEASONS.find((s) => s.id === id)?.nameFr ?? id;
+const occasionFr = (id: string) =>
+  OCCASIONS.find((o) => o.id === id)?.nameFr ?? id;
+const moodFr = (id: string) => MOODS.find((m) => m.id === id)?.nameFr ?? id;
 
 export default function ProductShowroom({ product }: { product: Product }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -72,7 +81,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav className="mb-8 flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.25em]">
+        <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.6rem] uppercase tracking-[0.25em]">
           <Link href="/" className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors">
             Accueil
           </Link>
@@ -81,7 +90,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
             href={`/#${product.collection === 'homme' ? 'homme' : product.collection === 'unisexe' ? 'unisexe' : 'femme'}`}
             className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors"
           >
-            {product.collection === 'homme' ? 'W&A Homme' : product.collection === 'unisexe' ? 'W&A Unisexe' : 'W&A Femme'}
+            {product.collection === 'homme' ? 'WA Signature' : product.collection === 'unisexe' ? 'WA Unisexe' : 'WA Élégance'}
           </Link>
           <span className="text-[var(--color-text-subtle)] opacity-40">/</span>
           <span className="text-[var(--color-text-muted)]">{product.name}</span>
@@ -95,7 +104,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
             <div className="relative aspect-[3/4] bg-[var(--color-bg-elevated)] overflow-hidden">
               <Image
                 src={product.image}
-                alt={product.name}
+                alt={product.imageAlt || `Flacon ${product.name}, parfum WA PERFUMES`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -116,7 +125,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
                   border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`,
                 }}
               >
-                {product.collection === 'homme' ? 'W&A Homme' : product.collection === 'unisexe' ? 'W&A Unisexe' : 'W&A Femme'}
+                {product.collection === 'homme' ? 'WA Signature' : product.collection === 'unisexe' ? 'WA Unisexe' : 'WA Élégance'}
               </span>
             </div>
           </div>
@@ -137,7 +146,12 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
               {/* ── Inspiration ── */}
               <p className="reveal-item text-sm text-[var(--color-text-subtle)] italic">
-                Pyramide olfactive, inspirée de {product.inspiredBy}
+                Profil olfactif inspiré de {product.inspiredBy}
+              </p>
+              <p className="reveal-item max-w-lg border border-[var(--color-border-faint)] bg-[var(--color-bg-card)] px-4 py-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                Création WA PERFUMES inspirée de ce profil olfactif, sans
+                affiliation avec la marque citée. Il ne s&apos;agit pas du
+                produit original de cette marque.
               </p>
               
               {/* ── Description ── */}
@@ -157,7 +171,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
                       <button
                         key={vol.size}
                         onClick={() => setSelectedVolumeIdx(idx)}
-                        className={`flex items-center gap-3 px-5 py-3 border transition-all duration-300 ${
+                        className={`flex min-h-[44px] items-center gap-3 px-5 py-3 border transition-all duration-300 ${
                           isSelected 
                             ? 'border-[var(--color-accent)] bg-[var(--color-accent-bg-subtle)]' 
                             : 'border-[var(--color-border)] hover:border-[var(--color-accent-border-hover)]'
@@ -214,7 +228,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
             {/* ── INTENSITY GAUGES ── */}
             <div className="reveal-item">
               <h3 className="text-[0.55rem] uppercase tracking-[0.4em] text-[var(--color-text-subtle)] mb-6">
-                Performance
+                Caractère
               </h3>
               <ProductMetrics
                 product={product}
@@ -227,19 +241,19 @@ export default function ProductShowroom({ product }: { product: Product }) {
             <div className="reveal-item grid grid-cols-2 gap-x-8 gap-y-5 max-w-sm">
               <div>
                 <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Famille</span>
-                <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.family || product.fragranceFamily}</span>
+                <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.family || familyFr(product.fragranceFamily)}</span>
               </div>
               <div>
-                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">{product.pyramid?.style ? 'Ambiance' : 'Mood'}</span>
-                <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.style || product.mood}</span>
+                <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Ambiance</span>
+                <span className="text-sm text-[var(--color-text)] capitalize">{product.pyramid?.style || moodFr(product.mood)}</span>
               </div>
               <div>
                 <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Saisons</span>
-                <span className="text-sm text-[var(--color-text)] capitalize">{product.seasons?.join(', ')}</span>
+                <span className="text-sm text-[var(--color-text)] capitalize">{product.seasons?.map(seasonFr).join(', ')}</span>
               </div>
               <div>
                 <span className="text-[0.5rem] text-[var(--color-text-subtle)] uppercase tracking-[0.3em] block mb-1">Occasions</span>
-                <span className="text-sm text-[var(--color-text)] capitalize">{product.occasions?.slice(0, 2).join(', ')}</span>
+                <span className="text-sm text-[var(--color-text)] capitalize">{product.occasions?.slice(0, 2).map(occasionFr).join(', ')}</span>
               </div>
             </div>
 
@@ -264,6 +278,7 @@ export default function ProductShowroom({ product }: { product: Product }) {
         onClose={() => setIsOrderFormOpen(false)}
         product={{ id: product.id, name: product.name, price: currentVolume.price, volume: currentVolume.size, currency: product.currency }}
       />
+      <Footer />
     </section>
   );
 }

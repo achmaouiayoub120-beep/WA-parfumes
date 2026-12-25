@@ -8,6 +8,8 @@ import { useUIStore } from '@/store/useUIStore';
 import { useCartStore } from '@/store/useCartStore';
 import { useIsMounted } from '@/hooks/useIsMounted';
 import { getCardNotes } from '@/lib/olfactory';
+import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
+import { MAX_QUANTITY_PER_ITEM } from '@/lib/constants';
 
 export default function CartSlider() {
   const isOpen = useUIStore((s) => s.isCartOpen);
@@ -18,6 +20,7 @@ export default function CartSlider() {
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const getCartTotal = useCartStore((s) => s.getCartTotal);
   const mounted = useIsMounted();
+  const dialogRef = useAccessibleDialog<HTMLDivElement>(isOpen, closeCart);
 
   // Lock body scroll when open
   useEffect(() => {
@@ -52,13 +55,18 @@ export default function CartSlider() {
 
           {/* Drawer / Bottom Sheet */}
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Votre sélection"
+            tabIndex={-1}
             initial={{ opacity: 0, y: '20%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '20%' }}
             transition={{ type: 'spring', stiffness: 350, damping: 32 }}
-            className="fixed z-[151] bg-[var(--color-bg-elevated)] backdrop-blur-xl border-[var(--color-border)] flex flex-col
+            className="fixed z-[151] box-border max-w-[100vw] outline-none bg-[var(--color-bg-elevated)] backdrop-blur-xl border-[var(--color-border)] flex flex-col
               max-md:inset-x-0 max-md:bottom-0 max-md:rounded-t-2xl max-md:max-h-[88dvh] max-md:border-t
-              md:top-0 md:right-0 md:bottom-0 md:w-full md:max-w-md md:border-l"
+              md:top-0 md:right-0 md:bottom-0 md:w-[min(28rem,100vw)] md:border-l"
             style={{
               overscrollBehavior: 'contain',
               paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
@@ -76,7 +84,7 @@ export default function CartSlider() {
               </h2>
               <button
                 onClick={closeCart}
-                className="w-10 h-10 flex items-center justify-center rounded-full text-[var(--color-text-subtle)] hover:text-[var(--color-text)] transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[var(--color-text-subtle)] hover:text-[var(--color-text)] transition-colors"
                 aria-label="Fermer le panier"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
@@ -109,7 +117,7 @@ export default function CartSlider() {
                       <div className="relative w-18 h-22 sm:w-20 sm:h-24 bg-[var(--color-bg-card)] rounded-md shrink-0 overflow-hidden border border-[var(--color-border-faint)]">
                         <Image
                           src={item.image}
-                          alt={item.name}
+                          alt={item.imageAlt || `Flacon ${item.name}, parfum WA PERFUMES`}
                           fill
                           className="object-cover"
                           sizes="80px"
@@ -125,7 +133,7 @@ export default function CartSlider() {
                             </h3>
                             <button
                               onClick={() => removeItem(item.id, item.selectedVolume)}
-                              className="text-[var(--color-text-subtle)] hover:text-red-400 transition-colors p-1"
+                              className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[var(--color-text-subtle)] hover:text-red-400 transition-colors"
                               aria-label={`Retirer ${item.name}`}
                             >
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -151,7 +159,7 @@ export default function CartSlider() {
                         <div className="flex items-center gap-3 mt-2">
                           <button
                             onClick={() => updateQuantity(item.id, item.selectedVolume, Math.max(1, item.quantity - 1))}
-                            className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)] transition-colors text-sm"
+                            className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)] transition-colors text-sm"
                             aria-label="Diminuer la quantité"
                           >
                             −
@@ -160,8 +168,8 @@ export default function CartSlider() {
                             {item.quantity}
                           </span>
                           <button
-                            onClick={() => updateQuantity(item.id, item.selectedVolume, item.quantity + 1)}
-                            className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)] transition-colors text-sm"
+                            onClick={() => updateQuantity(item.id, item.selectedVolume, Math.min(MAX_QUANTITY_PER_ITEM, item.quantity + 1))}
+                            className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-[var(--color-border)] text-[var(--color-text-muted)] hover:border-[var(--color-accent)] hover:text-[var(--color-text)] transition-colors text-sm"
                             aria-label="Augmenter la quantité"
                           >
                             +
@@ -186,6 +194,9 @@ export default function CartSlider() {
                   </span>
                 </div>
 
+                <p className="text-[11px] text-[var(--color-text-muted)]">
+                  Paiement à la livraison · Livraison partout au Maroc
+                </p>
                 <button
                   onClick={() => {
                     closeCart();

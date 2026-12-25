@@ -13,6 +13,7 @@ import MagneticButton from '@/components/ui/MagneticButton';
 import DiscoveryBox from '@/components/ui/DiscoveryBox';
 import { useUIStore } from '@/store/useUIStore';
 import { getCardNotes } from '@/lib/olfactory';
+import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 
 // Shared hook for pack selection
 export function usePackSelection() {
@@ -87,8 +88,8 @@ const ProductCard = memo(({
       
       <div className={`relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-bg-elevated)] ${large ? 'md:aspect-square' : ''}`}>
         <Image
-          src={product.image || '/placeholder.png'}
-          alt={product.name}
+          src={product.image}
+          alt={product.imageAlt || `Flacon ${product.name}, parfum WA PERFUMES`}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -102,6 +103,7 @@ const ProductCard = memo(({
         <p className="text-[var(--color-text-subtle)] text-[0.65rem] uppercase tracking-widest mb-1">{product.collection}</p>
         <h3 className={`font-[family-name:var(--font-cormorant)] text-[var(--color-text)] ${large ? 'text-xl' : 'text-base sm:text-lg'} font-light line-clamp-1`}>{product.name}</h3>
         <p className="text-[var(--color-text-muted)] text-xs mt-1 truncate max-w-full px-1">{getCardNotes(product, 2).join(', ')}</p>
+        <p className="text-[var(--color-text-muted)] text-[0.65rem] mt-1">30 ml dans le coffret · dès {product.price} DH à l&apos;unité</p>
       </div>
     </motion.div>
   );
@@ -110,12 +112,13 @@ ProductCard.displayName = 'ProductCard';
 
 export default function PackDiscoverySection({ variant = 'section' }: { variant?: 'section' | 'fullscreen' }) {
   const { selectedProducts, toggleProduct, openWhatsAppPack } = usePackSelection();
-  const [filter, setFilter] = useState<'Tous' | 'W&A Homme' | 'W&A Femme' | 'W&A Unisexe'>('Tous');
+  const [filter, setFilter] = useState<'Tous' | 'WA Signature' | 'WA Élégance' | 'WA Unisexe'>('Tous');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isSectionInView, setIsSectionInView] = useState(false);
   
   const sectionRef = useRef<HTMLDivElement>(null);
   const isMobileMenuOpen = useUIStore((s) => s.isMobileMenuOpen);
+  const sheetRef = useAccessibleDialog<HTMLDivElement>(isSheetOpen, () => setIsSheetOpen(false));
   
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -169,9 +172,9 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
   const allProducts = useMemo(() => [...(MEN_PRODUCTS || []), ...(WOMEN_PRODUCTS || []), ...(UNISEX_PRODUCTS || [])], []);
   
   const filteredProducts = useMemo(() => {
-    if (filter === 'W&A Homme') return allProducts.filter(p => p.collection === 'homme');
-    if (filter === 'W&A Femme') return allProducts.filter(p => p.collection === 'femme');
-    if (filter === 'W&A Unisexe') return allProducts.filter(p => p.collection === 'unisexe');
+    if (filter === 'WA Signature') return allProducts.filter(p => p.collection === 'homme');
+    if (filter === 'WA Élégance') return allProducts.filter(p => p.collection === 'femme');
+    if (filter === 'WA Unisexe') return allProducts.filter(p => p.collection === 'unisexe');
     return allProducts;
   }, [allProducts, filter]);
 
@@ -213,10 +216,10 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
         
         {/* Tabs */}
         <div className="flex justify-center gap-4 sm:gap-8 mb-10 animate-fade-up border-b border-[var(--color-border-subtle)] overflow-x-auto">
-          {['Tous', 'W&A Homme', 'W&A Femme', 'W&A Unisexe'].map(tab => (
+          {['Tous', 'WA Signature', 'WA Élégance', 'WA Unisexe'].map(tab => (
             <button
               key={tab}
-              onClick={() => setFilter(tab as 'Tous' | 'W&A Homme' | 'W&A Femme' | 'W&A Unisexe')}
+              onClick={() => setFilter(tab as 'Tous' | 'WA Signature' | 'WA Élégance' | 'WA Unisexe')}
               className={`pb-3 text-xs sm:text-sm uppercase tracking-wider transition-colors relative whitespace-nowrap min-h-[44px] flex items-center justify-center
                 ${filter === tab ? 'text-[var(--color-text)] font-medium' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}
             >
@@ -328,6 +331,11 @@ export default function PackDiscoverySection({ variant = 'section' }: { variant?
 
               {/* Sheet container */}
               <motion.div
+                ref={sheetRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Votre coffret découverte"
+                tabIndex={-1}
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}

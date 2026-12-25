@@ -1,5 +1,5 @@
 // ============================================================================
-// W&A PERFUMES — Pyramides olfactives (français)
+// WA PERFUMES — Pyramides olfactives (français)
 // ============================================================================
 // Clé = id produit (data/products/*.ts). 22 produits sur 29 sont couverts.
 // NON COUVERTS (pas de données fournies, ne rien inventer) :
@@ -93,7 +93,7 @@ export const PYRAMIDS: Record<string, Pyramid> = {
     base: ["Bois de cèdre", "Myrrhe"],
   },
 
-  // ───────────────────────── FEMME (WA Elegance) ──────────────────────────
+  // ───────────────────────── FEMME (WA Élégance) ──────────────────────────
   "wa-ele-01": {
     top: ["Fraise", "Mûre"],
     heart: ["Jasmin"],

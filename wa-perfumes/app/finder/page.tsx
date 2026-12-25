@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import MagneticButton from '@/components/ui/MagneticButton';
 import { getCardNotes } from '@/lib/olfactory';
+import { FRAGRANCE_FAMILIES } from '@/data/products/categories';
 
 type Question = {
   id: string;
@@ -22,7 +23,7 @@ const QUESTIONS: Question[] = [
     question: "Pour qui cherchez-vous ?",
     options: [
       { label: "Pour Lui (WA Signature)", value: "men" },
-      { label: "Pour Elle (WA Elegance)", value: "women" },
+      { label: "Pour Elle (WA Élégance)", value: "women" },
       { label: "Pour Tous (WA Unisexe)", value: "unisex" }
     ]
   },
@@ -99,7 +100,7 @@ export default function PerfumeFinder() {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center px-6 md:px-10 relative overflow-hidden pt-24 pb-16">
+    <div className="min-h-screen bg-[var(--color-bg)] flex items-center justify-center px-6 md:px-10 relative overflow-hidden pt-24 pb-16">
       <div className="max-w-4xl w-full relative z-10">
         <AnimatePresence mode="wait">
           
@@ -167,12 +168,12 @@ export default function PerfumeFinder() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-              className="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-[var(--color-bg-card)] border border-[var(--color-border)] p-6 md:p-12 rounded-none"
+              className="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-[var(--color-bg-card)] border border-[var(--color-border)] p-6 md:p-12 rounded-[1.6rem]"
             >
               <div className="relative w-full md:w-1/2 aspect-[3/4] bg-[var(--color-bg-elevated)] overflow-hidden">
                 <Image 
                   src={recommendation.image} 
-                  alt={recommendation.name} 
+                  alt={recommendation.imageAlt || `Flacon ${recommendation.name}, parfum WA PERFUMES`} 
                   fill 
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105" 
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -190,7 +191,7 @@ export default function PerfumeFinder() {
                 </h2>
 
                 <p className="text-[var(--color-text-subtle)] italic text-sm mb-2">
-                  Inspiré par {recommendation.inspiredBy}
+                  Profil olfactif inspiré de {recommendation.inspiredBy} — sans affiliation avec la marque citée
                 </p>
 
                 {getCardNotes(recommendation, 3).length > 0 && (
@@ -200,12 +201,12 @@ export default function PerfumeFinder() {
                 )}
                 
                 <p className="body-large mb-8 text-[var(--color-text)]">
-                  D&apos;après vos préférences, nous avons sélectionné ce chef-d&apos;œuvre {recommendation.fragranceFamily}. {recommendation.description}
+                  D&apos;après vos préférences, nous avons sélectionné cette création de la famille {FRAGRANCE_FAMILIES.find((f) => f.id === recommendation.fragranceFamily)?.nameFr ?? recommendation.fragranceFamily}. {recommendation.description}
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-                  <Link href={`/product/${recommendation.id}`}>
-                    <MagneticButton className="px-8 py-3 bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] text-[0.7rem] uppercase tracking-[0.3em] hover:bg-[var(--color-cta-hover)] transition-colors duration-500 rounded-none border-none">
+                  <Link href={`/product/${recommendation.slug}`}>
+                    <MagneticButton className="px-8 py-3 bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] text-[0.7rem] uppercase tracking-[0.3em] hover:bg-[var(--color-cta-hover)] transition-colors duration-500 rounded-full border-none">
                       Découvrir ce Parfum
                     </MagneticButton>
                   </Link>
@@ -227,6 +228,6 @@ export default function PerfumeFinder() {
 
         </AnimatePresence>
       </div>
-    </main>
+    </div>
   );
 }
