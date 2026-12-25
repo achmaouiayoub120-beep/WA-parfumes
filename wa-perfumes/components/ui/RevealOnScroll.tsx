@@ -33,7 +33,13 @@ export default function RevealOnScroll({
       { threshold: 0.12 },
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    // Filet de sécurité : le contenu ne doit jamais rester invisible
+    // si l'observer ne se déclenche pas (ancres, webviews, headless).
+    const fallback = window.setTimeout(() => el.classList.add('is-visible'), 1600);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return (

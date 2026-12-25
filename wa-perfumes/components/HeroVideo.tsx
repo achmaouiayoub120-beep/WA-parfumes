@@ -53,7 +53,7 @@ export default function HeroVideo() {
             className="object-cover object-[74%_center] sm:hidden"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[rgba(249,240,223,0.94)] via-[rgba(249,240,223,0.62)] to-transparent sm:via-[rgba(249,240,223,0.25)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(249,240,223,0.97)] via-[rgba(249,240,223,0.90)] to-[rgba(249,240,223,0.45)] sm:bg-gradient-to-r sm:from-[rgba(249,240,223,0.94)] sm:via-[rgba(249,240,223,0.25)] sm:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f6ecdc] to-transparent" />
         <span aria-hidden="true" className="wa-petal left-[46%] top-[18%] h-5 w-3 opacity-80" />
         <span aria-hidden="true" className="wa-petal left-[58%] top-[10%] h-4 w-2.5 opacity-60" style={{ animationDelay: '-4s' }} />
