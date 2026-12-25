@@ -62,7 +62,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      <div className="flex flex-1 items-end justify-between gap-3 p-4 sm:p-5">
+      <div className="wa-card-body flex flex-1 items-end justify-between gap-3">
         <div className="min-w-0">
           <h3 className="wa-serif truncate text-[1.22rem] font-semibold leading-tight text-[var(--wa-ink)]">
             <Link href={`/product/${product.slug}`} className="hover:underline hover:underline-offset-4">

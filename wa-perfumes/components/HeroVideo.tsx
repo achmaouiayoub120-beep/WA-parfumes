@@ -6,9 +6,9 @@ import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 /**
- * Hero maquette WA PERFUMES — plein écran champagne/soie.
- * Image statique optimisée (pas de vidéo autoplay lourde) ;
- * parallaxe légère et pétales CSS, désactivés en reduced-motion.
+ * Hero vidéo cinématique WA PERFUMES — plein écran champagne/soie.
+ * Vidéo d'Ayoub muette autoplay loop playsinline (~1 Mo servie),
+ * poster fixe en prefers-reduced-motion, parallaxe légère et pétales CSS.
  */
 export default function HeroVideo() {
   const imgWrapRef = useRef<HTMLDivElement>(null);
@@ -37,21 +37,26 @@ export default function HeroVideo() {
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div ref={imgWrapRef} className="absolute inset-0 will-change-transform" style={{ transform: 'scale(1.06)' }}>
           <Image
-            src="/images/hero.jpg"
-            alt="Flacons WA PERFUMES sur pierre claire, arche dorée et pétales, lumière champagne"
+            src="/images/hero-video-poster.jpg"
+            alt="Flacon WA PERFUMES en lévitation dans une arche dorée, soie champagne et pétales"
             fill
             priority
             sizes="100vw"
-            className="hidden object-cover object-[68%_center] sm:block"
+            className="object-cover object-[80%_center] sm:object-[68%_center]"
           />
-          <Image
-            src="/images/hero-mobile.jpg"
-            alt="Flacons WA PERFUMES sur pierre claire, arche dorée et pétales, lumière champagne"
-            fill
-            priority
-            sizes="100vw"
-            className="translate-y-[13%] object-cover object-[50%_center] sm:hidden"
-          />
+          <video
+            className="wa-hero-video absolute inset-0 h-full w-full object-cover object-[80%_center] sm:object-[68%_center]"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/hero-video-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="/videos/hero-wa.webm" type="video/webm" />
+            <source src="/videos/hero-wa.mp4" type="video/mp4" />
+          </video>
         </div>
         {/* Mobile : voile localisé sous le texte du haut seulement, fondu à 46 %
             pour laisser le flacon et l'anneau orbital saturés et nets.

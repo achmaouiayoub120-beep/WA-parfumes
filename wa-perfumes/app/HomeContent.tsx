@@ -1,5 +1,4 @@
 import HeroVideo from '@/components/HeroVideo';
-import CinematicScroll from '@/components/sections/CinematicScroll';
 import TrustBanner from '@/components/ui/TrustBanner';
 import CollectionShowcase from '@/components/sections/CollectionShowcase';
 import FinderBanner from '@/components/sections/FinderBanner';
@@ -16,7 +15,6 @@ export default function HomeContent() {
   return (
     <>
       <HeroVideo />
-      <CinematicScroll />
       <section id="collections" aria-label="Nos collections">
         <CollectionShowcase />
       </section>
