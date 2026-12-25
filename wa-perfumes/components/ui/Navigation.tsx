@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -83,6 +83,24 @@ export default function Navigation() {
     () => ALL_PRODUCTS.filter((p) => favoriteSlugs.includes(p.slug)),
     [favoriteSlugs],
   );
+  const removeFavorite = useFavoritesStore((s) => s.remove);
+  const addFavorite = useFavoritesStore((s) => s.add);
+  const [lastRemoved, setLastRemoved] = useState<{ slug: string; name: string } | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleRemoveFavorite = (slug: string, name: string) => {
+    removeFavorite(slug);
+    setLastRemoved({ slug, name });
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setLastRemoved(null), 6000);
+  };
+
+  const handleUndoRemove = () => {
+    if (!lastRemoved) return;
+    addFavorite(lastRemoved.slug);
+    setLastRemoved(null);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+  };
 
   const iconBtn =
     'relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--wa-ink)] transition-colors hover:bg-black/5';
@@ -271,6 +289,14 @@ export default function Navigation() {
                 <X size={20} />
               </button>
             </div>
+            {lastRemoved && (
+              <div className="mt-4 flex min-h-[44px] items-center justify-between gap-3 rounded-xl bg-[rgba(27,20,14,0.06)] px-4 py-2 text-sm text-[var(--wa-ink)]" role="status">
+                <span className="min-w-0 truncate">{lastRemoved.name} retiré des favoris.</span>
+                <button type="button" onClick={handleUndoRemove} className="flex min-h-[44px] shrink-0 items-center px-2 font-semibold underline underline-offset-4">
+                  Annuler
+                </button>
+              </div>
+            )}
             {favoriteProducts.length === 0 ? (
               <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)]">
                 Aucun favori pour le moment. Touchez le cœur d&apos;un parfum pour le retrouver ici.{' '}
@@ -281,14 +307,25 @@ export default function Navigation() {
             ) : (
               <ul className="mt-3 max-h-[50vh] divide-y divide-[rgba(27,20,14,0.07)] overflow-y-auto">
                 {favoriteProducts.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/product/${p.slug}`} onClick={() => setFavoritesOpen(false)} className="flex min-h-[60px] items-center gap-4 py-2">
+                  <li key={p.slug} className="flex items-center gap-1">
+                    <Link href={`/product/${p.slug}`} onClick={() => setFavoritesOpen(false)} className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 py-2 sm:gap-4">
                       <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-lg">
                         <Image src={p.image} alt="" fill sizes="40px" className="object-cover" />
                       </span>
-                      <span className="wa-serif min-w-0 flex-1 truncate text-lg text-[var(--wa-ink)]">{p.name}</span>
-                      <span className="text-sm font-semibold text-[var(--wa-ink)]">dès {p.price} DH</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="wa-serif block truncate text-lg text-[var(--wa-ink)]">{p.name}</span>
+                        <span className="block text-sm font-semibold text-[var(--wa-ink)]">dès {p.price} DH</span>
+                      </span>
                     </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveFavorite(p.slug, p.name)}
+                      aria-label={`Retirer ${p.name} des favoris`}
+                      className="flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3 text-sm font-semibold text-[var(--wa-ink)] transition-colors hover:bg-black/5"
+                    >
+                      <X size={16} aria-hidden="true" />
+                      Retirer
+                    </button>
                   </li>
                 ))}
               </ul>
