@@ -193,7 +193,7 @@ export default function CartSlider() {
                 >
                   <span className="relative block h-[64px] w-[64px] shrink-0 overflow-hidden rounded-xl">
                     <Image
-                      src="/images/discovery-box.jpg"
+                      src="/images/discovery-box-v4.jpg"
                       alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml"
                       fill
                       sizes="64px"

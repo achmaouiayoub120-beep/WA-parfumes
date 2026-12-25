@@ -34,7 +34,7 @@ export default function DiscoveryBand() {
             </div>
             <div className="relative min-h-[240px] lg:min-h-[320px]">
               <Image
-                src="/images/discovery-box.jpg"
+                src="/images/discovery-box-v4.jpg"
                 alt="Coffret Discovery Box WA PERFUMES et ses cinq flacons de 30 ml"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

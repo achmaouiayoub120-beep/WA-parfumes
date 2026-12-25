@@ -168,7 +168,7 @@ export default function CollectionGrid({ products }: { products: Product[] }) {
           d&apos;inspiration ou réinitialisez les filtres.
         </p>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}

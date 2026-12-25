@@ -11,7 +11,7 @@ export default function MaisonSection() {
         <RevealOnScroll>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
             <Image
-              src="/images/maison-wa.jpg"
+              src="/images/maison-wa-v4.jpg"
               alt="WA PERFUMES — More than a fragrance, a lifestyle : flacon doré en lévitation devant une arche, soie champagne et fleurs blanches"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

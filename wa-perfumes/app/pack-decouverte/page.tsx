@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'Discovery Box 5×30 ml — 199 DH | WA PERFUMES',
     description: '5 parfums au choix en 30 ml pour 199 DH, paiement à la livraison.',
     url: `${SITE_URL}/pack-decouverte`,
-    images: [{ url: '/images/discovery-box.jpg', alt: 'Discovery Box WA PERFUMES, cinq flacons de 30 ml' }],
+    images: [{ url: '/images/discovery-box-v4.jpg', alt: 'Discovery Box WA PERFUMES, cinq flacons de 30 ml' }],
   },
   twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
@@ -41,7 +41,7 @@ export default function PackDecouvertePage() {
           </p>
           <div className="relative mx-auto mt-10 aspect-[16/9] w-full max-w-2xl overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
             <Image
-              src="/images/discovery-box.jpg"
+              src="/images/discovery-box-v4.jpg"
               alt="Discovery Box WA PERFUMES, cinq flacons de 30 ml"
               fill
               className="object-cover"

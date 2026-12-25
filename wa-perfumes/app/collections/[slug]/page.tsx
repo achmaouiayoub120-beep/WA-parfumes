@@ -29,7 +29,7 @@ const COLLECTION_PAGES: CollectionPageData[] = [
     tagline: 'Puissance & Caractère',
     description:
       'Treize fragrances inspirées, boisées, épicées et ambrées, en 30, 50 et 100 ml dès 50 DH.',
-    image: '/images/collection-signature.jpg',
+    image: '/images/collection-signature-v4.jpg',
     imageAlt: 'Flacon WA PERFUMES Signature dans une lumière dorée et minérale',
     products: MEN_PRODUCTS,
   },
@@ -40,7 +40,7 @@ const COLLECTION_PAGES: CollectionPageData[] = [
     tagline: 'Douceur & Raffinement',
     description:
       'Neuf fragrances inspirées, florales, fruitées et gourmandes, en 30, 50 et 100 ml dès 50 DH.',
-    image: '/images/collection-elegance.jpg',
+    image: '/images/collection-elegance-v4.jpg',
     imageAlt: 'Flacon WA PERFUMES Élégance entouré de fleurs roses',
     products: WOMEN_PRODUCTS,
   },
@@ -51,7 +51,7 @@ const COLLECTION_PAGES: CollectionPageData[] = [
     tagline: 'Liberté & Équilibre',
     description:
       'Sept fragrances inspirées à porter librement, en 30, 50 et 100 ml dès 50 DH.',
-    image: '/images/collection-unisexe.jpg',
+    image: '/images/collection-unisexe-v4.jpg',
     imageAlt: 'Flacon WA PERFUMES Unisexe dans une lumière claire et dorée',
     products: UNISEX_PRODUCTS,
   },

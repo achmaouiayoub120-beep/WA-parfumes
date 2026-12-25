@@ -54,8 +54,8 @@ export default function HeroVideo() {
             poster="/images/hero-video-poster.jpg"
             aria-hidden="true"
           >
-            <source src="/videos/hero-wa.webm" type="video/webm" />
             <source src="/videos/hero-wa.mp4" type="video/mp4" />
+            <source src="/videos/hero-wa.webm" type="video/webm" />
           </video>
         </div>
         {/* Mobile : voile localisé sous le texte du haut seulement, fondu à 46 %

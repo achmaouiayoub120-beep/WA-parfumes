@@ -30,7 +30,7 @@ export const COLLECTIONS: Collection[] = [
     descriptionFr:
       'La collection WA Signature incarne l\'essence de la masculinité moderne. Chaque fragrance est une déclaration audacieuse — composée de bois rares, d\'épices intenses et d\'accords fumés qui imposent le respect.',
     gender: 'homme',
-    bannerImage: '/images/collection-signature.jpg',
+    bannerImage: '/images/collection-signature-v4.jpg',
     accentColor: '#D4AF37',
     accentColorLight: '#F0D96B',
     productPrefix: 'WA Signature',
@@ -47,7 +47,7 @@ export const COLLECTIONS: Collection[] = [
     descriptionFr:
       'La collection WA Élégance célèbre l\'art de l\'allure féminine. Des floraux délicats aux gourmands enivrants, chaque création est un murmure de sophistication — intemporelle, raffinée et irrésistiblement captivante.',
     gender: 'femme',
-    bannerImage: '/images/collection-elegance.jpg',
+    bannerImage: '/images/collection-elegance-v4.jpg',
     accentColor: '#C97B84',
     accentColorLight: '#E8A5AE',
     productPrefix: 'WA Élégance',
