@@ -50,34 +50,39 @@ export default function HeroVideo() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[74%_center] sm:hidden"
+            className="translate-y-[13%] object-cover object-[50%_center] sm:hidden"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(249,240,223,0.97)] via-[rgba(249,240,223,0.90)] to-[rgba(249,240,223,0.45)] sm:bg-gradient-to-r sm:from-[rgba(249,240,223,0.94)] sm:via-[rgba(249,240,223,0.25)] sm:to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f6ecdc] to-transparent" />
+        {/* Mobile : voile localisé sous le texte du haut seulement, fondu à 46 %
+            pour laisser le flacon et l'anneau orbital saturés et nets.
+            Desktop (sm:) inchangé. */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(249,240,223,0.92)_0%,rgba(249,240,223,0.72)_26%,rgba(249,240,223,0.22)_40%,rgba(249,240,223,0)_50%)] sm:bg-gradient-to-r sm:from-[rgba(249,240,223,0.94)] sm:via-[rgba(249,240,223,0.25)] sm:to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f6ecdc]/85 to-transparent sm:h-40 sm:from-[#f6ecdc]" />
         <span aria-hidden="true" className="wa-petal left-[46%] top-[18%] h-5 w-3 opacity-80" />
         <span aria-hidden="true" className="wa-petal left-[58%] top-[10%] h-4 w-2.5 opacity-60" style={{ animationDelay: '-4s' }} />
         <span aria-hidden="true" className="wa-petal left-[38%] top-[62%] h-6 w-3.5 opacity-50" style={{ animationDelay: '-7s' }} />
         <span aria-hidden="true" className="wa-petal right-[6%] top-[34%] h-4 w-2.5 opacity-70" style={{ animationDelay: '-2s' }} />
       </div>
 
-      <div className="wa-container flex min-h-[100svh] flex-col justify-center pb-24 pt-32 sm:pt-36">
-        <div className="max-w-[620px]">
+      {/* Mobile recomposé : texte en haut, flacon visible au centre, CTA en bas.
+          Desktop (sm:) inchangé : bloc centré verticalement. */}
+      <div className="wa-hero-shell wa-container flex min-h-[100svh] flex-col justify-start pb-10 pt-24 sm:justify-center sm:pb-24 sm:pt-36">
+        <div className="wa-hero-copy flex min-h-[calc(100svh-8.5rem)] w-full max-w-[620px] flex-col sm:block sm:min-h-0">
           <p className="wa-eyebrow flex items-center gap-4">
             Maison WA
             <span aria-hidden="true" className="h-px w-14 bg-[var(--wa-gold)]" />
           </p>
-          <h1 className="wa-serif mt-5 text-[clamp(2.9rem,8.5vw,5.6rem)] font-medium leading-[1.02] text-[var(--wa-ink)]">
+          <h1 className="wa-serif mt-4 text-[2.7rem] font-medium leading-[1.02] text-[var(--wa-ink)] sm:mt-5 sm:text-[clamp(2.9rem,8.5vw,5.6rem)]">
             Le parfum
             <br />
             devient une
             <br />
             <em className="font-medium italic text-[var(--wa-gold-deep)]">signature.</em>
           </h1>
-          <p className="mt-6 max-w-[440px] text-[1.02rem] leading-relaxed text-[#453729]">
+          <p className="wa-hero-sub mt-4 max-w-[440px] text-[1.02rem] leading-relaxed text-[#3a2d20] [text-shadow:0_1px_14px_rgba(249,240,223,0.85)] sm:mt-6 sm:text-[#453729] sm:[text-shadow:none]">
             Découvrez un univers de fragrances pensé pour révéler votre identité.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="wa-hero-cta mt-auto flex flex-wrap items-center gap-3 pt-10 sm:mt-9 sm:pt-0">
             <Link href="/#collections" className="wa-btn-dark">
               Découvrir les collections <ArrowRight size={17} aria-hidden="true" />
             </Link>
@@ -86,7 +91,7 @@ export default function HeroVideo() {
               Trouver mon parfum
             </Link>
           </div>
-          <p className="mt-7 text-sm font-medium text-[#57493a]">
+          <p className="wa-hero-trust mt-5 text-sm font-medium text-[#453729] [text-shadow:0_1px_12px_rgba(246,236,220,0.9)] sm:mt-7 sm:text-[#57493a] sm:[text-shadow:none]">
             Parfums inspirés dès <strong className="text-[var(--wa-ink)]">50 DH</strong> · Paiement à la livraison ·
             Livraison partout au Maroc
           </p>

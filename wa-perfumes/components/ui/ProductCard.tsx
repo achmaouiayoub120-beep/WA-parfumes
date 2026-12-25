@@ -70,6 +70,9 @@ export default function ProductCard({ product }: { product: Product }) {
             </Link>
           </h3>
           <p className="mt-0.5 text-[0.78rem] text-[var(--color-text-muted)]">{COLLECTION_LABEL[product.collection]}</p>
+          {product.inspiredBy && (
+            <p className="mt-0.5 truncate text-[0.74rem] italic text-[#8a6d3b]">Inspiré de {product.inspiredBy}</p>
+          )}
           <p className="mt-1.5 text-[0.95rem] font-bold text-[var(--wa-ink)]">
             dès {firstVolume.price} DH
             <span className="ml-1.5 text-[0.72rem] font-medium text-[var(--color-text-muted)]">
