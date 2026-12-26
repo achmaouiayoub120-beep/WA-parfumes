@@ -44,7 +44,7 @@ export default function Footer() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,92,0.28),transparent_65%)]"
       />
-      <div className="wa-container relative grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr_1.3fr] lg:gap-16">
+      <div className="wa-container relative grid gap-8 py-10 lg:py-16 lg:grid-cols-[1.3fr_2fr_1.3fr] lg:gap-16">
         <div>
           <Logo variant="light" />
           <p className="wa-serif mt-6 max-w-[260px] text-[1.25rem] italic leading-snug text-[#e8d7b8]">

@@ -5,11 +5,11 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export default function FinderBanner() {
   return (
-    <div className="wa-container pb-16 sm:pb-20">
+    <div className="wa-container pb-10 sm:pb-20">
       <RevealOnScroll>
         <div className="wa-glass relative overflow-hidden rounded-[1.8rem]">
           <div className="grid md:grid-cols-2">
-            <div className="relative z-10 flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+            <div className="relative z-10 flex flex-col justify-center p-5 sm:p-10 lg:p-12">
               <p className="wa-eyebrow">Finder WA PERFUMES</p>
               <h2 className="wa-h2 mt-3">Votre parfum, en quatre questions</h2>
               <p className="wa-lead mt-3 max-w-[420px]">
@@ -26,13 +26,13 @@ export default function FinderBanner() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-7">
+              <div className="mt-5 sm:mt-7">
                 <Link href="/finder" className="wa-btn-dark w-full sm:w-auto">
                   Commencer le test <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </div>
             </div>
-            <div className="relative min-h-[200px] sm:min-h-[260px] md:min-h-[340px]">
+            <div className="relative min-h-[160px] sm:min-h-[260px] md:min-h-[340px]">
               <Image
                 src="/images/finder-v4.jpg"
                 alt="Flacon WA PERFUMES dans une lumière dorée et florale"

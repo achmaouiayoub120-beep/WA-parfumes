@@ -6,8 +6,8 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 /** Notre Maison — présentation honnête, sans fait inventé. */
 export default function MaisonSection() {
   return (
-    <div className="wa-container py-16 sm:py-20">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
+    <div className="wa-container py-10 sm:py-20">
+      <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
         <RevealOnScroll>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[1.8rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)]">
             <Image
@@ -39,7 +39,7 @@ export default function MaisonSection() {
             titre de référence olfactive. Elles ne sont ni les produits originaux de ces marques, ni
             présentées comme tels.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <Link href="/#collections" className="wa-btn-dark">
               Découvrir les collections <ArrowRight size={17} aria-hidden="true" />
             </Link>

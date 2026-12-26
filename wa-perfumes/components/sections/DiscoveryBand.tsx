@@ -11,17 +11,17 @@ const PERKS = [
 
 export default function DiscoveryBand() {
   return (
-    <div className="wa-container pb-16 sm:pb-20">
+    <div className="wa-container pb-10 sm:pb-20">
       <RevealOnScroll>
         <div className="wa-glass relative overflow-hidden rounded-[1.8rem]">
           <div className="grid lg:grid-cols-[1.05fr_1.2fr_0.9fr]">
-            <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10">
+            <div className="relative z-10 flex flex-col justify-center p-5 sm:p-10">
               <h2 className="wa-h2">Discovery Box</h2>
               <p className="wa-lead mt-3">Explorez cinq univers. Trouvez votre signature.</p>
               <p className="mt-2 text-sm text-[var(--color-text-muted)]">
                 Composez votre coffret de 5 flacons de 30 ml parmi les trois collections.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-5 flex flex-wrap items-center gap-4 sm:mt-7">
                 <Link href="/pack-decouverte" className="wa-btn-dark">
                   Découvrir la box <ArrowRight size={17} aria-hidden="true" />
                 </Link>
@@ -32,7 +32,7 @@ export default function DiscoveryBand() {
                 </span>
               </div>
             </div>
-            <div className="relative min-h-[240px] lg:min-h-[320px]">
+            <div className="relative min-h-[190px] sm:min-h-[240px] lg:min-h-[320px]">
               <Image
                 src="/images/discovery-box-v4.jpg"
                 alt="Coffret Discovery Box WA PERFUMES et ses cinq flacons de 30 ml"
@@ -42,7 +42,7 @@ export default function DiscoveryBand() {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[rgba(251,244,231,0.5)] to-transparent" />
             </div>
-            <ul className="relative z-10 flex flex-row items-stretch justify-around gap-2 p-6 sm:p-8 lg:flex-col lg:justify-center lg:gap-6">
+            <ul className="relative z-10 flex flex-row items-stretch justify-around gap-2 p-5 sm:p-8 lg:flex-col lg:justify-center lg:gap-6">
               {PERKS.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex flex-1 flex-col items-center gap-2 text-center lg:flex-row lg:text-left">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(168,124,52,0.4)] bg-[rgba(255,253,248,0.7)] text-[var(--wa-gold-deep)]">

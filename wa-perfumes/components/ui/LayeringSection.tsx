@@ -103,7 +103,7 @@ export default function LayeringSection({ currentProduct }: LayeringSectionProps
           <div className="flex flex-col gap-1 min-w-0">
             <Link
               href={`/product/${recommendedProduct.slug}`}
-              className="text-base font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-200 truncate"
+              className="flex min-h-[44px] items-center text-base font-medium text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-200 truncate"
             >
               {recommendedProduct.name}
             </Link>
@@ -122,7 +122,7 @@ export default function LayeringSection({ currentProduct }: LayeringSectionProps
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full sm:w-auto px-4 py-2.5 text-xs font-medium uppercase tracking-widest border border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] transition-colors duration-300 rounded-sm whitespace-nowrap"
+          className="flex min-h-[44px] w-full items-center justify-center sm:w-auto px-4 py-2.5 text-xs font-medium uppercase tracking-widest border border-[var(--color-accent)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-bg)] transition-colors duration-300 rounded-sm whitespace-nowrap"
         >
           Ajouter aussi
         </button>

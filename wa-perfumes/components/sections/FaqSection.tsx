@@ -28,15 +28,15 @@ const FAQ = [
 
 export default function FaqSection() {
   return (
-    <section aria-label="Questions fréquentes" className="mx-auto w-full max-w-3xl px-6 py-20">
+    <section aria-label="Questions fréquentes" className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-20">
       <p className="editorial-subtitle mb-4 text-center">Questions fréquentes</p>
-      <h2 className="heading-section mb-12 text-center text-[var(--color-text)]">
+      <h2 className="heading-section mb-8 sm:mb-12 text-center text-[var(--color-text)]">
         Avant de commander
       </h2>
       <div className="divide-y divide-[var(--color-border-faint)] border-y border-[var(--color-border-faint)]">
         {FAQ.map((item) => (
           <details key={item.question} className="group">
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-[family-name:var(--font-cormorant)] text-xl text-[var(--color-text)]">
+            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-left sm:py-5 font-[family-name:var(--font-cormorant)] text-xl text-[var(--color-text)]">
               {item.question}
               <span aria-hidden="true" className="text-[var(--color-accent)] transition-transform group-open:rotate-45">
                 +

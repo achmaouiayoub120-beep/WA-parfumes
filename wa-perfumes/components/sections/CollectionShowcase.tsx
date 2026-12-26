@@ -32,7 +32,7 @@ const COLLECTIONS = [
 
 export default function CollectionShowcase() {
   return (
-    <div className="wa-container py-16 sm:py-20">
+    <div className="wa-container py-10 sm:py-20">
       <RevealOnScroll>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -48,7 +48,7 @@ export default function CollectionShowcase() {
         </div>
       </RevealOnScroll>
 
-      <div className="mt-9 grid gap-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:mt-9 sm:gap-5 md:grid-cols-3">
         {COLLECTIONS.map((collection, index) => (
           <RevealOnScroll key={collection.name} delay={index * 110}>
             <Link
@@ -56,7 +56,7 @@ export default function CollectionShowcase() {
               className="group relative block overflow-hidden rounded-[1.6rem] shadow-[0_30px_60px_-28px_rgba(84,58,26,0.55)] focus-visible:outline-2"
               aria-label={`Découvrir la collection WA ${collection.name} — ${collection.tagline}`}
             >
-              <div className="relative aspect-[4/3] md:aspect-[4/3.4] lg:aspect-[16/11]">
+              <div className="relative aspect-[16/10.5] sm:aspect-[4/3] md:aspect-[4/3.4] lg:aspect-[16/11]">
                 <Image
                   src={collection.image}
                   alt={collection.imageAlt}

@@ -81,19 +81,19 @@ export default function ProductShowroom({ product }: { product: Product }) {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-10 pt-28 pb-16">
         {/* Breadcrumb */}
-        <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] uppercase tracking-[0.2em]">
-          <Link href="/" className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors">
+        <nav aria-label="Fil d’Ariane" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.72rem] uppercase tracking-[0.2em]">
+          <Link href="/" className="flex min-h-[44px] items-center text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors">
             Accueil
           </Link>
           <span className="text-[var(--color-text-subtle)] opacity-40">/</span>
           <Link
             href={`/collections/${product.collection}`}
-            className="text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors"
+            className="flex min-h-[44px] items-center text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors"
           >
             {product.collection === 'homme' ? 'WA Signature' : product.collection === 'unisexe' ? 'WA Unisexe' : 'WA Élégance'}
           </Link>
           <span className="text-[var(--color-text-subtle)] opacity-40">/</span>
-          <span className="text-[var(--color-text-muted)]">{product.name}</span>
+          <span className="flex min-h-[44px] items-center text-[var(--color-text-muted)]">{product.name}</span>
         </nav>
 
         {/* ─── SPLIT-SCREEN LAYOUT ─── */}

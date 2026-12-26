@@ -25,7 +25,7 @@ export default function BestSellers() {
   };
 
   return (
-    <div className="wa-container pb-16 sm:pb-20">
+    <div className="wa-container pb-10 sm:pb-20">
       <RevealOnScroll>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -62,7 +62,7 @@ export default function BestSellers() {
       <RevealOnScroll delay={120}>
         <div
           ref={trackRef}
-          className="wa-no-scrollbar -mx-[clamp(1.25rem,4vw,3.5rem)] mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-4 pt-2"
+          className="wa-no-scrollbar -mx-[clamp(1.25rem,4vw,3.5rem)] mt-4 flex snap-x sm:mt-6 snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-4 pt-2"
           aria-label="Carrousel de notre sélection"
         >
           {products.map((product) => (

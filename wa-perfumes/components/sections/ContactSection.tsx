@@ -41,8 +41,8 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
         className="pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(236,217,189,0.85),transparent_65%)]"
       />
 
-      <div className="wa-container relative pb-16 pt-4 sm:pb-24">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="wa-container relative pb-10 pt-4 sm:pb-24">
+        <div className="grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <RevealOnScroll>
             <p className="wa-eyebrow">Contact — WA PERFUMES</p>
             <Heading className="wa-serif mt-4 text-[clamp(2.6rem,9vw,4.6rem)] font-medium leading-[1.02] text-[var(--wa-ink)]">
@@ -56,7 +56,7 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
               vit chaque jour sur Instagram.
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2">
               <a
                 href={WHATSAPP_CONTACT_URL}
                 target="_blank"
@@ -141,7 +141,7 @@ export default function ContactSection({ page = false }: { page?: boolean }) {
                 aria-hidden="true"
                 className="absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-[rgba(168,124,52,0.35)]"
               />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-[0_40px_80px_-35px_rgba(84,58,26,0.65)] sm:aspect-[5/5.4]">
+              <div className="relative aspect-[4/3.4] overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-[0_40px_80px_-35px_rgba(84,58,26,0.65)] sm:aspect-[5/5.4]">
                 <Image
                   src="/images/maison-wa-v4.jpg"
                   alt="WA PERFUMES — flacon en lévitation devant une arche lumineuse, soie champagne et fleurs blanches"
